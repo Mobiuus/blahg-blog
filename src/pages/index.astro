@@ -3,6 +3,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ColorScript from "../components/ColorScript.astro";
+import SlidesRotunda from "../components/SlidesRotunda.astro";
 import { Content as AboutContent } from './about.md';
 
 // Get posts but handle the case when there are none
@@ -50,6 +51,8 @@ try {
           <a href="/presentations">View all presentations</a>
         </section>
       )}
+
+      <SlidesRotunda />
     </main>
     <Footer />
     <ColorScript />
