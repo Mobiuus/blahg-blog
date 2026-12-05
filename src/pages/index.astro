@@ -52,6 +52,18 @@ try {
       )}
     </main>
     <Footer />
+    <!-- Jardin animé : https://github.com/willlllllllllllllllllllllllllllllllliam/flowers (MIT, voir /flowers/LICENSE) -->
+    <div id="paper" class="flowers" aria-hidden="true">
+      <div id="letter"></div>
+      <svg id="hearts" focusable="false"></svg>
+      <div class="garden-wrap">
+        <svg id="garden" xmlns="http://www.w3.org/2000/svg" focusable="false"></svg>
+      </div>
+    </div>
+    <script is:inline defer src="/flowers/gardens.js"></script>
+    <script is:inline defer src="/flowers/seed.js"></script>
+    <script is:inline defer src="/flowers/canvas-renderer.js"></script>
+    <script is:inline defer src="/flowers/garden.js"></script>
     <ColorScript />
   </body>
 </html>
@@ -95,5 +107,48 @@ try {
   .post-date {
     font-size: 0.8em;
     color: #666;
+  }
+
+  /* Fleurs : l'encre reprend la couleur du titre "Here's my most recent presentations" (h2 → --gray) */
+  :global(:root) {
+    --ink: var(--gray);
+    --paper: var(--background-color);
+    overflow-x: clip;
+  }
+  :global(html),
+  :global(body) {
+    padding-bottom: 0;
+  }
+  .flowers {
+    position: relative;
+    /* Pleine largeur malgré la colonne centrée */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    pointer-events: none;
+  }
+  .flowers #letter,
+  .flowers #hearts {
+    display: none;
+  }
+  .garden-wrap {
+    position: relative;
+    height: clamp(200px, 34svh, 400px);
+    overflow: hidden;
+  }
+  #garden {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  #garden :global(.ink-stroke) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  #garden :global(.ink-fill) {
+    fill: var(--paper);
   }
 </style>
