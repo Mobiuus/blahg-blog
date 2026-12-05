@@ -119,8 +119,15 @@ try {
   :global(body) {
     padding-bottom: 0;
   }
+  /* Le footer est vide : on supprime son padding pour rapprocher les fleurs du lien */
+  :global(footer) {
+    padding: 0;
+  }
   .flowers {
     position: relative;
+    /* Remonte légèrement le jardin sous "View all presentations".
+       La fleur la plus haute (jardin n°4) arrive à ~3 % du haut : -4 % ne recouvre pas le lien. */
+    margin-top: calc(-0.04 * clamp(200px, 34svh, 400px));
     /* Pleine largeur malgré la colonne centrée */
     width: 100vw;
     margin-left: calc(50% - 50vw);
