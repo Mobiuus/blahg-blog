@@ -22,6 +22,18 @@ try {
     <BaseHead title="valentin" description="A living space for ideas in progress" />
     <link rel="stylesheet" href="/style/fonts.css" />
     <link rel="stylesheet" href="/style/global.css" />
+    <!-- Bonhomme : la scène complète une fois par session, sauf si moins d'animations est demandé.
+         Sans ça (ou si le script ne démarre pas), le titre s'affiche en entier. -->
+    <script is:inline>
+      try {
+        if (!sessionStorage.getItem("walker-done") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("walker-intro");
+          setTimeout(function () {
+            if (!window.__walkerStarted) document.documentElement.classList.remove("walker-intro");
+          }, 4000);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <Header title="Home" />
@@ -64,6 +76,7 @@ try {
     <script is:inline defer src="/flowers/seed.js"></script>
     <script is:inline defer src="/flowers/canvas-renderer.js"></script>
     <script is:inline defer src="/flowers/garden.js"></script>
+    <script is:inline defer src="/walker/walker.js"></script>
     <ColorScript />
   </body>
 </html>

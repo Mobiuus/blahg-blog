@@ -75,9 +75,11 @@ const fan = (index: number, count: number) => {
 <header>
     <div class="header-section">
         <div class="header-frame">
-            <h1 class="main-title typing-effect">hi, i'm valentin.</h1>
+            <!-- Sur l'accueil, le bonhomme (public/walker/walker.js) fait sortir « valentin. » du « m » -->
+            <h1 class="main-title">hi, i'<span class="title-m">m</span> <span class="title-name">valentin.</span></h1>
         </div>
     </div>
+    <span class="title-rule" aria-hidden="true"></span>
 </header>
 <nav class="folder-nav">
     <ul class="folders" role="list">
@@ -636,45 +638,31 @@ const fan = (index: number, count: number) => {
         }
     }
 
-    /* Typing effect styles */
-    .typing-effect {
-        overflow: hidden;
+    /* Titre discret, dans le gris des fleurs, posé juste sur le trait */
+    .header-section {
+        margin: 28px 0 0;
+    }
+    .main-title {
+        margin: 0 0 3px;
+        font-family: "iA Writer Mono", monospace;
+        font-size: 1.25rem;
+        line-height: 1.2;
+        color: var(--gray);
         white-space: nowrap;
-        border-right: 3px solid var(--text-color);
-        width: 16ch; /* Increased width to fit "hi, i'm valentin." */
-        animation:
-            typing 2s steps(16), /* Increased steps to match character count */
-            blink-caret .75s step-end infinite;
+    }
+    .title-m,
+    .title-name {
+        display: inline-block;
+    }
+    /* Sur l'accueil, « valentin. » attend que le bonhomme tire sur le « m » */
+    :global(html.walker-intro) .title-name {
+        visibility: hidden;
     }
 
-    /* Typing animation */
-    @keyframes typing {
-        from { width: 0 }
-        to { width: 16ch } /* Increased width to match the full text */
-    }
-
-    /* Cursor blink animation */
-    @keyframes blink-caret {
-        from, to { border-color: transparent }
-        50% { border-color: var(--text-color) }
-    }
-
-    /* Téléphone : titre plus petit pour tenir en entier dans la largeur, donc centré */
-    @media (max-width: 520px) {
-        .typing-effect {
-            font-size: 1.6rem;
-        }
-        .header-section {
-            margin: 12px 0;
-        }
-    }
-
-    /* Make sure the animation only plays once when the page loads */
-    @media (prefers-reduced-motion) {
-        .typing-effect {
-            animation: none;
-            width: auto;
-            border-right: none;
-        }
+    /* Trait gris (couleur des fleurs) au-dessus des dossiers : le bonhomme y grimpe */
+    .title-rule {
+        display: block;
+        height: 1px;
+        background: var(--gray);
     }
 </style>
