@@ -43,18 +43,17 @@ interface Folder {
   kind: Kind;
   label: string;
   href: string;
-  front: string;
-  back: string;
   menu?: { label: string; href: string }[]; // dossier à menu déroulant
 }
 
+// Tous les dossiers sont dans le gris des fleurs (couleurs définies dans le CSS, .folder)
 const folders: Folder[] = [
-  { kind: "notes",  label: "notes",            href: "/notes",     front: "#d4a08f", back: "#bd8676" },
-  { kind: "books",  label: "books",            href: "/bookshelf", front: "#c6a77c", back: "#ad8e64" },
-  { kind: "musee",  label: "musée imaginaire", href: "https://valentin.vc/musee-imaginaire/", front: "#bca2cf", back: "#a68ab9" },
-  { kind: "music",  label: "music",            href: "/music",     front: "#9bb0d9", back: "#8597c4" },
+  { kind: "notes",  label: "notes",            href: "/notes" },
+  { kind: "books",  label: "books",            href: "/bookshelf" },
+  { kind: "musee",  label: "musée imaginaire", href: "https://valentin.vc/musee-imaginaire/" },
+  { kind: "music",  label: "music",            href: "/music" },
   {
-    kind: "maps", label: "maps", href: "/maps/ratp", front: "#d9c58a", back: "#c2ad70",
+    kind: "maps", label: "maps", href: "/maps/ratp",
     menu: [
       { label: "ratp",   href: "/maps/ratp" },
       { label: "invest", href: "/maps/invest" },
@@ -103,7 +102,6 @@ const fan = (index: number, count: number) => {
                         class="folder"
                         data-kind={folder.kind}
                         aria-hidden="true"
-                        style={`--folder-front: ${folder.front}; --folder-back: ${folder.back};`}
                     >
                         <span class="folder-back">
                             {folder.kind === "notes" && latestNotes.map((note, i) => (
@@ -266,7 +264,7 @@ const fan = (index: number, count: number) => {
         padding-bottom: 0.75rem;
     }
     .folders {
-        --folder-w: 3.4rem;
+        --folder-w: 2.6rem;
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 0.25rem;
@@ -285,7 +283,7 @@ const fan = (index: number, count: number) => {
         align-items: center;
         gap: 0.5rem;
         /* place au-dessus pour ce qui sort du dossier */
-        padding: calc(var(--folder-w) * 0.65) 0.25rem 0.25rem;
+        padding: calc(var(--folder-w) * 0.5) 0.25rem 0.25rem;
         margin: 0 !important;
         color: inherit;
         text-decoration: none;
@@ -318,10 +316,13 @@ const fan = (index: number, count: number) => {
         --front-scale: calc(1 - 0.4 * var(--folder-open));
         --paper-shift: calc(10% - 45% * var(--folder-open));
         --fan-spread: var(--folder-open);
+        /* le gris des fleurs ; le fond du dossier un peu plus soutenu pour garder le relief */
+        --folder-front: var(--gray);
+        --folder-back: color-mix(in srgb, var(--gray) 78%, var(--text-color));
         display: block;
         position: relative;
         width: var(--folder-w);
-        height: calc(var(--folder-w) * 0.8);
+        height: calc(var(--folder-w) * 0.62);
         /* les textes des aperçus sont proportionnels à la taille du dossier */
         font-size: calc(var(--folder-w) / 14);
         pointer-events: none;
@@ -630,7 +631,7 @@ const fan = (index: number, count: number) => {
 
     @media (max-width: 520px) {
         .folders {
-            --folder-w: 2.1rem;
+            --folder-w: 1.8rem;
             gap: 0.1rem;
         }
         .folder-label {
