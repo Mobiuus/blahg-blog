@@ -3,19 +3,18 @@ import Layout from "../components/Layout.astro";
 import Slide from "../components/story/Slide.astro";
 import Alliances from "../components/story/Alliances.astro";
 import BankChart from "../components/story/BankChart.astro";
-import { fr } from "../components/story/format";
 import GapChart from "../components/story/GapChart.astro";
 import Team from "../components/story/Team.astro";
 import WorldChart from "../components/story/WorldChart.astro";
 
 
-// Banking on Climate Chaos 2026, « Oil & Gas Expansion » : somme des trois tableaux
-// (exploration-production + transport et GNL + centrales à gaz), année 2025, en Md$.
+// Banking on Climate Chaos 2026, expansion pétrole et gaz, année 2025, en Md$.
+// Montants consolidés : une entreprise présente dans plusieurs tableaux n'est comptée qu'une fois.
 const banks = [
-  { name: "Société Générale", value: 9.4 }, // 2,6 + 4,2 + 2,6
-  { name: "Crédit Agricole", value: 5.6 }, //  0,7 + 3,7 + 1,2
-  { name: "BPCE", value: 5.5 }, //             1,6 + 2,7 + 1,2
-  { name: "BNP Paribas", value: 3.9 }, //      0,1 + 1,5 + 2,3
+  { name: "Société Générale", value: 4.6 },
+  { name: "Crédit Agricole", value: 4.2 },
+  { name: "BPCE", value: 3.7 },
+  { name: "BNP Paribas", value: 3.5 },
 ];
 const banksTotal = banks.reduce((s, b) => s + b.value, 0);
 
@@ -27,10 +26,6 @@ const world = [
   { year: 2024, value: 842.6 },
   { year: 2025, value: 906.4 },
 ];
-const last = world[world.length - 1].value;
-const base = world.find((w) => w.year === 2023)!.value;
-const yearlyGrowth = (Math.sqrt(last / base) - 1) * 100; // moyenne composée sur 2 ans
-
 const activities = [
   {
     name: "Sensibilisation",
@@ -78,7 +73,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     <Slide chart constat>
       <Fragment slot="head">
         <h2>Les banques financent massivement les fossiles…</h2>
-        <p class="big">+{fr(banksTotal)} Md$</p>
+        <p class="big">{Math.round(banksTotal)} Md$</p>
       </Fragment>
       <BankChart banks={banks} />
       <Fragment slot="text">
@@ -89,8 +84,8 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
     <Slide chart constat>
       <Fragment slot="head">
-        <h2>… et augmentent à nouveau ces financements…</h2>
-        <p class="big">+{fr(yearlyGrowth)} % par an en moyenne depuis 2023</p>
+        <h2>… et à l'échelle mondiale, les financements fossiles retrouvent leur niveau de 2021…</h2>
+        <p class="big">906 Md$</p>
       </Fragment>
       <WorldChart world={world} />
       <p slot="text" class="src">Source : <a href="https://www.bankingonclimatechaos.org/" rel="noopener">rapport « Banking on Climate Chaos » 2026</a>.</p>
@@ -104,12 +99,12 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
     <Slide chart constat>
       <Fragment slot="head">
-        <h2>… et que les financements de la transition restent largement insuffisants…</h2>
+        <h2>… alors que la France doit plus que doubler ses investissements bas-carbone d'ici 2030…</h2>
         <p class="big">+81,5 Md€ par an</p>
       </Fragment>
       <GapChart />
       <Fragment slot="text">
-        <p>C'est le supplément d'investissements bas-carbone annuels à atteindre en France d'ici 2030, par rapport à 2024, pour tenir nos objectifs climatiques.</p>
+        <p>C'est le montant supplémentaire que la France devra investir chaque année dans la transition bas-carbone à horizon 2030, par rapport à 2024.</p>
         <p class="src">Source : <a href="https://www.economie.gouv.fr/files/files/directions_services/dgtresor/Publications/Rapports/SPAFTE_2026.pdf" rel="noopener">DG Trésor, Stratégie pluriannuelle des financements de la transition (SPAFTE)</a>, 2026.</p>
       </Fragment>
     </Slide>
@@ -137,29 +132,26 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
     <Slide chart constat>
       <Fragment slot="head">
-        <h2>… et ceux qui feront la finance de demain y sont peu préparés</h2>
-        <p class="big">5 %</p>
+        <h2>… et ceux qui feront la finance de demain demandent à être mieux préparés.</h2>
+        <div class="pair">
+          <p class="big">5 %</p>
+          <p class="big teal">75 %</p>
+        </div>
       </Fragment>
-      <div class="dots" aria-hidden="true">{dots.map((i) => <i class:list={[i < 5 && "red"]}></i>)}</div>
+      <div class="pair" aria-hidden="true">
+        <div class="dots">{dots.map((i) => <i class:list={[i < 5 && "red"]}></i>)}</div>
+        <div class="dots">{dots.map((i) => <i class:list={[i < 75 && "dark"]}></i>)}</div>
+      </div>
       <Fragment slot="text">
-        <p>des formations en finance en France intègrent les enjeux écologiques.</p>
-        <p class="src">Source : <a href="https://theshiftproject.org/publications/climatsup-finance/" rel="noopener">The Shift Project, ClimatSup Finance</a>, 2022.</p>
+        <div class="pair">
+          <p>des formations en finance en France intègrent les enjeux écologiques.</p>
+          <p>des étudiants en finance interrogés souhaitent que les enjeux de la transition écologique soient davantage enseignés.</p>
+        </div>
+        <p class="src">Sources : <a href="https://theshiftproject.org/publications/climatsup-finance/" rel="noopener">The Shift Project, ClimatSup Finance</a>, 2022 ; <a href="https://www.wwf.fr/s-informer/actualites/etude-wwf-france-et-pour-un-reveil-ecologique-trois-quarts-des-etudiants-en-finance-souhaitent-voir" rel="noopener">WWF France et Pour un Réveil Écologique</a>, 2022.</p>
       </Fragment>
     </Slide>
 
-    <Slide chart constat>
-      <Fragment slot="head">
-        <h2>Pourtant, les étudiants le demandent</h2>
-        <p class="big teal">75 %</p>
-      </Fragment>
-      <div class="dots" aria-hidden="true">{dots.map((i) => <i class:list={[i < 75 && "dark"]}></i>)}</div>
-      <Fragment slot="text">
-        <p>des étudiants en finance interrogés souhaitent que les enjeux de la transition écologique soient davantage enseignés.</p>
-        <p class="src">Source : <a href="https://www.wwf.fr/s-informer/actualites/etude-wwf-france-et-pour-un-reveil-ecologique-trois-quarts-des-etudiants-en-finance-souhaitent-voir" rel="noopener">WWF France et Pour un Réveil Écologique</a>, 2022.</p>
-      </Fragment>
-    </Slide>
-
-    <Slide><p class="eyebrow">Notre vision</p><h2 class="statement">La finance est un outil : il est urgent de <em>stopper</em> certains flux financiers et de les <b>réorienter</b> vers des projets de transition</h2></Slide>
+    <Slide><p class="eyebrow">Notre vision</p><h2 class="statement">Imposons la recherche d'un <b>impact écologique et social</b> comme le nouveau paradigme du secteur financier.</h2></Slide>
 
     {/* La raison d'être et la liste restent en place ; chaque diapositive allume une activité. */}
     {activities.map((a) => (
@@ -278,6 +270,9 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3%; width: calc(var(--chart) * 0.74); max-width: 100%; aspect-ratio: 1; }
   /* Deux chiffres côte à côte : mêmes colonnes pour le nombre, les points et la légende. */
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); }
+  @media (min-width: 701px) and (max-height: 920px) {
+    .slide-text .pair { font-size: 0.95rem; line-height: 1.4; }
+  }
   @media (max-width: 700px) and (max-height: 640px) {
     .slide-text .pair { font-size: 0.8rem; line-height: 1.3; }
   }
