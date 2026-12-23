@@ -43,7 +43,7 @@ const activities = [
   },
   {
     name: "Plaidoyer",
-    text: "Travailler avec les écoles d'études supérieures et les pouvoirs publics pour une intégration systématique des enjeux de durabilité dans la finance.",
+    text: "Travailler avec les établissements d'enseignement supérieur et les pouvoirs publics pour une intégration systématique des enjeux de durabilité dans la finance.",
     figure: "+60",
     unit: "masters analysés",
     fan: { src: "/activites/plaidoyer.webp", alt: "Éventail de fiches d'analyse de masters, volontairement floutées" },
@@ -66,13 +66,13 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
 <Layout
   title="Notre mission · re.boot"
-  description="La finance ne s'inscrit pas aujourd'hui dans les limites planétaires. Le constat, notre vision et nos activités."
+  description="Pourquoi et comment re.boot agit sur la finance : le constat, notre vision et nos activités."
 >
   <div class="story">
     <div class="stage">
     <Slide><h1 class="statement">En finançant des projets <em>climaticides et néfastes</em> pour les sociétés, le système financier met en danger notre avenir collectif</h1><p class="cue">Faites défiler <span aria-hidden="true">↓</span></p></Slide>
 
-    <Slide chart constat>
+    <Slide chart>
       <Fragment slot="head">
         <h2>Les banques financent massivement les fossiles…</h2>
         <p class="big">{Math.round(banksTotal)} Md$</p>
@@ -84,7 +84,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
       </Fragment>
     </Slide>
 
-    <Slide chart constat>
+    <Slide chart>
       <Fragment slot="head">
         <h2>… et à l'échelle mondiale, les financements fossiles retrouvent leur niveau de 2021…</h2>
         <p class="big">906 Md$</p>
@@ -93,13 +93,13 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
       <p slot="text" class="src">Source : <a href="https://www.bankingonclimatechaos.org/" rel="noopener">rapport « Banking on Climate Chaos » 2026</a>.</p>
     </Slide>
 
-    <Slide chart constat>
-      <h2 slot="head">… tandis que toute la finance recule sur ses engagements net zéro…</h2>
+    <Slide chart>
+      <h2 slot="head">… tandis que trois grandes alliances ont reculé sur leurs engagements net zéro…</h2>
       <Alliances />
-      <p slot="text" class="src">Sources : <a href="https://www.unepfi.org/industries/insurance/new-un-multistakeholder-forum-to-drive-progress-on-the-insurance-transition-to-net-zero/" rel="noopener">UNEP FI, 2024</a> ; NZBA, 2025 ; <a href="https://www.netzeroassetmanagers.org/net-zero-asset-managers-initiative-relaunches-with-global-investor-backing-and-updated-commitment/" rel="noopener">NZAM, 2026</a>.</p>
+      <p slot="text" class="src">Sources : <a href="https://www.unepfi.org/industries/insurance/new-un-multistakeholder-forum-to-drive-progress-on-the-insurance-transition-to-net-zero/" rel="noopener">UNEP FI, 2024</a> ; <a href="https://www.unepfi.org/net-zero-banking/media/nzba-update-august-2025/" rel="noopener">NZBA, 2025</a> ; <a href="https://www.netzeroassetmanagers.org/net-zero-asset-managers-initiative-relaunches-with-global-investor-backing-and-updated-commitment/" rel="noopener">NZAM, 2026</a>.</p>
     </Slide>
 
-    <Slide chart constat>
+    <Slide chart>
       <Fragment slot="head">
         <h2>… alors que la France doit plus que doubler ses investissements bas-carbone d'ici 2030…</h2>
         <p class="big">+81,5 Md€ par an</p>
@@ -111,7 +111,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
       </Fragment>
     </Slide>
 
-    <Slide chart constat>
+    <Slide chart>
       <Fragment slot="head">
         <h2>… les épargnants, eux, sont rarement sollicités…</h2>
         <div class="pair">
@@ -132,7 +132,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
       </Fragment>
     </Slide>
 
-    <Slide chart constat>
+    <Slide chart>
       <Fragment slot="head">
         <h2>… et ceux qui feront la finance de demain demandent à être mieux préparés.</h2>
         <div class="pair">
@@ -211,7 +211,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 </script>
 
 <style is:global>
-  .story { --green: var(--color-teal-100); --dark: var(--color-teal-900); --red: var(--color-red-600); --chart: clamp(230px, 40vh, 380px); }
+  .story { --green: var(--color-teal-100); --dark: var(--color-teal-900); --red: var(--color-red-600); --chart: clamp(220px, 35vh, 380px); }
 
   /* Sans JavaScript, les diapositives se suivent simplement. */
   .slide { background: #fff; }
@@ -227,13 +227,8 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .js .slide { position: absolute; inset: 0; }
   .js .slide:not(:first-child) { clip-path: inset(100% 0 0 0); }
   .js .slide-in { min-height: 0; height: calc(100% - var(--bar)); }
-  .slide.has-chart .slide-in { grid-template-columns: minmax(0, 680px); grid-template-rows: minmax(0, 1fr) var(--chart) minmax(0, 1fr); align-content: stretch; gap: 26px; }
-  /* Constat répété à l'identique : au passage du rideau, il paraît immobile. */
-  .slide.has-constat .slide-in { grid-template-rows: auto minmax(min-content, 1fr) var(--chart) minmax(min-content, 1fr); gap: 20px; }
-  .slide.has-constat { --chart: clamp(200px, 33vh, 340px); }
-  .constat { font: 800 min(clamp(1.3rem, 1rem + 1.5vw, 2.2rem), 4.6vh) / 1.1 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
-  .slide.has-constat h2 { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem); }
-  .slide.has-constat .big { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem); }
+  .slide.has-chart .slide-in { grid-template-columns: minmax(0, 680px); grid-template-rows: minmax(min-content, 1fr) var(--chart) minmax(min-content, 1fr); align-content: stretch; gap: 26px; }
+  .slide-head h2 { font-size: clamp(1.25rem, 1rem + 1vw, 2rem); text-wrap: balance; }
   .slide-head { align-self: end; display: grid; gap: 14px; }
   .slide-chart { display: grid; align-content: center; }
   .slide-text { display: grid; gap: 12px; align-content: start; font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
@@ -275,6 +270,9 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   @media (min-width: 701px) and (max-height: 920px) {
     .slide-text .pair { font-size: 0.95rem; line-height: 1.4; }
   }
+  @media (max-width: 700px) {
+    .slide-text .pair { font-size: 0.875rem; line-height: 1.4; }
+  }
   @media (max-width: 700px) and (max-height: 640px) {
     .slide-text .pair { font-size: 0.8rem; line-height: 1.3; }
   }
@@ -288,7 +286,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .acts { margin-top: clamp(24px, 5.5vh, 60px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 5vw, 72px); align-items: start; }
   .acts ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .acts li { font: 800 min(clamp(1.7rem, 1.2rem + 2.2vw, 3.2rem), 6.6vh) / 1.12 var(--font-display); letter-spacing: -0.035em; color: #063f4533; }
-  .acts li.on { color: var(--red); }
+  .acts li.on { color: var(--color-teal-700); }
   /* Photos : cadre arrondi et légère inclinaison, comme les portraits de l'équipe. */
   .photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 16px 36px -18px #0b1f2180; transform: rotate(2.5deg); }
   .slide:nth-child(even) .photos img { border-color: var(--green); }
@@ -314,6 +312,9 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .story .act-fig { font: 800 clamp(2rem, 1.5rem + 2vw, 3.2rem) / 1 var(--font-display); letter-spacing: -0.04em; color: var(--dark); }
   .act-fig small { display: block; margin-top: 6px; font-size: 0.45em; letter-spacing: -0.005em; line-height: 1.2; }
 
+  @media (min-height: 641px) {
+    .slide.has-chart .slide-in { padding-top: 100px; gap: 22px; }
+  }
   @media (max-width: 700px) {
     .story { --chart: clamp(210px, 33vh, 290px); }
     .slide.has-chart .slide-in { gap: 18px; }
@@ -331,33 +332,17 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .photos img { border-width: 4px; border-radius: 12px; }
     .chart-title { font-size: 0.8125rem; margin-bottom: 12px; }
   }
-  @media (min-height: 641px) {
-    .slide.has-constat .slide-in { padding-top: clamp(100px, 15vh, 170px); }
-  }
-  /* Téléphones courants : le constat, le chiffre et la source doivent tous tenir. */
-  @media (max-width: 700px) and (min-height: 641px) {
-    .slide.has-constat { --chart: clamp(178px, 28vh, 270px); }
-    .slide.has-constat .slide-in { padding: clamp(92px, 14vh, 130px) var(--gutter) 14px; gap: 14px; }
-    .slide.has-constat h2 { font-size: 1.05rem; }
-    .slide.has-constat .big { font-size: 1.6rem; }
-    .has-constat .slide-head { gap: 8px; }
-    .has-constat .slide-text { font-size: 0.95rem; line-height: 1.42; gap: 8px; }
-    .has-constat .src { font-size: 0.75rem; line-height: 1.4; }
-  }
   /* Écrans bas : l'effet reste, le contenu se resserre. */
   @media (max-height: 640px) {
     .story { --chart: clamp(150px, 31vh, 200px); }
     .slide-in { padding: 76px var(--gutter) 12px; }
     .slide.has-chart .slide-in { gap: 12px; }
-    .slide.has-constat { --chart: clamp(140px, 27vh, 180px); }
-    .slide.has-constat h2 { font-size: 1rem; }
-    .slide.has-constat .big { font-size: 1.5rem; }
     .slide.is-raison .slide-in { padding-top: 84px; }
     .acts { margin-top: 18px; row-gap: 14px; }
     .act { font-size: 0.9rem; line-height: 1.4; gap: 6px; }
     .story .act-fig { font-size: 1.7rem; }
     .slide-head { gap: 8px; }
-    .story h2 { font-size: 1.2rem; }
+    .story h2, .slide-head h2 { font-size: 1.2rem; }
     .story .big { font-size: 2rem; }
     .slide:not(.is-raison) .statement { font-size: clamp(1.7rem, 7vh, 2.6rem); }
     .slide-text { font-size: 0.9rem; line-height: 1.4; gap: 8px; }
@@ -372,15 +357,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   @media (max-height: 640px) and (min-width: 701px) {
     .story { --chart: calc(100vh - 100px); }
     .slide.has-chart .slide-in { grid-template-columns: minmax(0, 420px) minmax(0, 560px); grid-template-rows: 1fr 1fr; column-gap: 48px; }
-    .slide.has-constat { --chart: calc(100vh - 190px); }
-    .slide.has-constat .slide-in, .slide.is-raison .slide-in { padding-top: clamp(80px, 17vh, 106px); }
-    .constat { font-size: min(2.2vw, 4.2vh); }
-    .slide.has-constat .slide-in { grid-template-rows: auto 1fr 1fr; }
-    .slide-constat { grid-column: 1 / 3; grid-row: 1; }
-    .has-constat .slide-chart { grid-row: 2 / 4; }
-    .has-constat .slide-head { grid-row: 2; }
-    .has-constat .slide-text { grid-row: 3; }
-    .has-constat .dots { width: min(100%, (100vh - 200px) * 0.7); }
+    .slide.is-raison .slide-in { padding-top: clamp(80px, 17vh, 106px); }
     .slide-chart { grid-column: 2; grid-row: 1 / 3; }
     .slide-head { grid-column: 1; grid-row: 1; }
     .slide-text { grid-column: 1; grid-row: 2; }
