@@ -1,0 +1,29 @@
+---
+const alliances = [
+  { who: "Assureurs", name: "Net-Zero Insurance Alliance", status: "Dissoute, avril 2024", ended: true },
+  { who: "Banques", name: "Net-Zero Banking Alliance", status: "Arrêtée, octobre 2025", ended: true },
+  { who: "Gérants d'actifs", name: "Net Zero Asset Managers", status: "Relancée sans objectif 2050", ended: false },
+];
+---
+
+<div class="alliances">
+  <ul>
+    {alliances.map((a) => (
+      <li>
+        <p class="al-line"><span>{a.who}</span><span class="al-status">{a.status}</span></p>
+        <p class="al-name"><span class:list={[a.ended && "ended"]}>{a.name}</span></p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style is:global>
+  /* Le nom se règle sur la largeur de la colonne et sur la hauteur réservée au graphique. */
+  .alliances { container-type: inline-size; }
+  .alliances ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--row) * 0.2); --row: min(var(--chart) / 3, 96px); }
+  .al-line { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: clamp(0.72rem, calc(var(--row) * 0.2), 1rem); line-height: 1.25; color: var(--color-ink-soft); }
+  .al-status { color: var(--red); text-align: right; }
+  .al-name { font: 800 min(6.4cqw, calc(var(--row) * 0.52)) / 1.15 var(--font-display); letter-spacing: -0.035em; color: var(--dark); white-space: nowrap; }
+  .al-name .ended { background: linear-gradient(var(--color-red-500), var(--color-red-500)) 0 56% / 100% 0.08em no-repeat; transition: background-size 0.8s 0.2s var(--ease-out); }
+  .js .slide:not(.is-on) .al-name .ended { background-size: 0 0.08em; }
+</style>
