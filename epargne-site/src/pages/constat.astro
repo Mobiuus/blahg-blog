@@ -3,6 +3,7 @@ import Layout from "../components/Layout.astro";
 import Slide from "../components/story/Slide.astro";
 import BankChart from "../components/story/BankChart.astro";
 import { fr } from "../components/story/format";
+import GapChart from "../components/story/GapChart.astro";
 import Team from "../components/story/Team.astro";
 import WorldChart from "../components/story/WorldChart.astro";
 
@@ -34,13 +35,15 @@ const activities = [
     name: "Sensibilisation",
     text: "Démystifier la finance, et les acteurs et solutions qui la rendent durable, auprès du grand public, afin de lui donner les clés pour agir à l'échelle collective et personnelle.",
     figure: "+200",
-    unit: "participants",
+    unit: "participants au programme Épargne",
+    photos: [{ src: "epargne", alt: "Atelier du programme Épargne autour d'un support sur les placements" }],
   },
   {
     name: "Formation",
     text: "Former des étudiants et jeunes actifs pour les outiller et les (ré)orienter vers des carrières dans la finance durable, pour qu'ils deviennent les talents dont la transition a besoin.",
     figure: "+300",
-    unit: "alumni",
+    unit: "alumni des Bootcamps",
+    photos: [{ src: "bootcamp", alt: "Séance du Bootcamp avec une intervenante face aux participants" }],
   },
   {
     name: "Plaidoyer",
@@ -50,7 +53,11 @@ const activities = [
   },
   {
     name: "Communauté",
-    text: "Faire vivre une communauté pour catalyser les opportunités entre les différents acteurs (réseautage, offres d'emploi, bonnes pratiques, etc.).",
+    text: "Faire vivre une communauté pour catalyser les opportunités entre les différents acteurs (conférences, forums, afterworks).",
+    photos: [
+      { src: "universite-ete", alt: "Intervention sur scène à l'Université d'été de la finance de demain, en 2024" },
+      { src: "conference", alt: "Conférence sur le rôle de la finance dans la transition agricole" },
+    ],
   },
 ];
 const dots = Array.from({ length: 100 }, (_, i) => i);
@@ -93,10 +100,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
     <Slide chart constat>
       <h2 slot="head">… pendant ce temps, les financements de la transition restent largement insuffisants…</h2>
-      <div class="gap">
-        <p class="huge">+81,5<small>Md€ par an</small></p>
-        <img src="/spafte-2026.jpg" alt="Couverture de la Stratégie pluriannuelle des financements de la transition écologique et de la politique énergétique nationale (SPAFTE), édition 2026" width="226" height="325" />
-      </div>
+      <GapChart />
       <Fragment slot="text">
         <p>C'est le supplément d'investissements bas-carbone annuels à atteindre en France d'ici 2030, par rapport à 2024, pour tenir nos objectifs climatiques.</p>
         <p class="src">Source : DG Trésor, Stratégie pluriannuelle des financements de la transition (SPAFTE), 2026.</p>
@@ -139,6 +143,9 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
           {a && (
             <div class="act">
               <h2 class="sr-only">{a.name}</h2>
+              <div class:list={["photos", a.photos?.length === 2 && "is-pair"]}>
+                {a.photos?.map((f) => <img src={`/activites/${f.src}.jpg`} alt={f.alt} width="960" height="640" />)}
+              </div>
               {a.figure && <p class="act-fig">{a.figure} <small>{a.unit}</small></p>}
               <p>{a.text}</p>
             </div>
@@ -251,20 +258,34 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .dots .red { background: var(--color-red-500); }
   .dots .dark { background: var(--color-teal-700); }
 
-  .gap { display: flex; align-items: center; gap: clamp(20px, 5vw, 64px); }
-  .gap img { width: auto; height: min(var(--chart), 325px); border-radius: 3px; box-shadow: 0 14px 34px -12px #0b1f2180; }
-
   /* Raison d'être : ancrée en haut pour ne pas bouger d'une diapositive à l'autre. */
   .slide.is-raison .slide-in { align-content: start; padding-top: clamp(104px, 17vh, 190px); }
-  .is-raison .statement { font-size: min(clamp(1.65rem, 1rem + 3.2vw, 3.7rem), 7.4vh); }
+  .is-raison .statement { font-size: min(clamp(1.65rem, 1rem + 2.5vw, 3.3rem), 6.6vh); }
   .acts { margin-top: clamp(24px, 5.5vh, 60px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 5vw, 72px); align-items: start; }
   .acts ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .acts li { font: 800 min(clamp(1.7rem, 1.2rem + 2.2vw, 3.2rem), 6.6vh) / 1.12 var(--font-display); letter-spacing: -0.035em; color: var(--dark); }
   .acts .has-on li { color: #063f4533; }
   .acts .has-on li.on { color: var(--red); }
+  /* Photos : cadre arrondi et légère inclinaison, comme les portraits de l'équipe. */
+  .photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 16px 36px -18px #0b1f2180; transform: rotate(2.5deg); }
+  .slide:nth-child(even) .photos img { border-color: var(--green); }
+  .photos.is-pair { position: relative; }
+  .photos.is-pair img { position: absolute; width: 74%; }
+  .photos.is-pair img:first-child { left: 0; top: 0; transform: rotate(-3deg); }
+  .photos.is-pair img:last-child { right: 0; bottom: 0; transform: rotate(3deg); }
+  @media (min-width: 701px) {
+    /* La colonne de droite est hors flux : la citation et la liste ne bougent jamais. */
+    .slide.is-raison .slide-in { grid-template-columns: minmax(0, 1180px); }
+    .is-raison .slide-in > div { position: relative; }
+    .is-raison .statement { max-width: 57%; }
+    .act { position: absolute; right: 0; top: 0; width: 39%; }
+    .photos { --ph: min(34vh, 24vw, 310px); height: var(--ph); width: min(100%, calc(var(--ph) * 1.5)); margin-bottom: 10px; }
+    .photos.is-pair { width: 100%; }
+    .photos.is-pair img { width: min(74%, calc(var(--ph) * 1.14)); }
+  }
   .act { display: grid; gap: 14px; font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
   .story .act-fig { font: 800 clamp(2rem, 1.5rem + 2vw, 3.2rem) / 1 var(--font-display); letter-spacing: -0.04em; color: var(--dark); }
-  .act-fig small { font-size: 0.45em; letter-spacing: 0; }
+  .act-fig small { display: block; margin-top: 6px; font-size: 0.45em; letter-spacing: -0.005em; line-height: 1.2; }
 
   @media (max-width: 700px) {
     .story { --chart: clamp(210px, 33vh, 290px); }
@@ -274,6 +295,11 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .bank-track { height: 24px; }
     .acts { grid-template-columns: 1fr; }
     .act { font-size: 1rem; line-height: 1.45; gap: 8px; }
+    .acts { position: relative; }
+    .photos { position: absolute; right: 0; top: 4px; width: calc(100% - 208px); }
+    .photos.is-pair { position: absolute; aspect-ratio: 1 / 1; }
+    .photos.is-pair img { width: 92%; }
+    .photos img { border-width: 4px; border-radius: 12px; }
     .chart-title { font-size: 0.8125rem; margin-bottom: 12px; }
   }
   @media (min-height: 641px) {

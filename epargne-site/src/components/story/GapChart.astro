@@ -1,0 +1,41 @@
+---
+// SPAFTE 2026 : investissements bas-carbone annuels en France, en Md€, même périmètre.
+const invested = 68.5; // 2024
+const missing = 81.5; // supplément annuel à atteindre d'ici 2030
+const total = invested + missing;
+---
+
+<div class="gap">
+  <div class="gap-bars" role="img" aria-label={`2024 : 68,5 milliards d'euros investis. 2030 : ${total} milliards d'euros à atteindre, soit 81,5 de plus.`}>
+    <div class="gap-col">
+      <span class="gap-v">68,5 Md€</span>
+      <span class="gap-done" style={`--h:${invested / total}`}></span>
+      <span class="gap-y">2024</span>
+    </div>
+    <div class="gap-col">
+      <span class="gap-v">{total} Md€</span>
+      <span class="gap-missing" style={`--h:${missing / total}`}></span>
+      <span class="gap-done" style={`--h:${invested / total}`}></span>
+      <span class="gap-y">2030</span>
+    </div>
+  </div>
+  <div>
+    <p class="huge">+81,5<small>Md€ par an</small></p>
+    <p class="gap-note">Il faut plus que doubler l'effort de 2024</p>
+  </div>
+</div>
+
+<style is:global>
+  .gap { --plot: calc(var(--chart) - 62px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(18px, 4vw, 44px); align-items: center; }
+  .gap-bars { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vw, 24px); align-items: end; height: var(--chart); }
+  .gap-col { display: grid; text-align: center; font-weight: 800; }
+  .gap-v { font-size: clamp(0.8rem, 0.7rem + 0.5vw, 1.1rem); line-height: 1.4; white-space: nowrap; }
+  .gap-done { height: calc(var(--h) * var(--plot)); background: var(--color-teal-700); border-radius: 6px 6px 0 0; }
+  .gap-missing { height: calc(var(--h) * var(--plot)); background: #ed21461f; border: 3px dashed var(--color-red-500); border-bottom: 0; border-radius: 6px 6px 0 0; transition: height 1s 0.25s var(--ease-out); }
+  .gap-missing + .gap-done { border-radius: 0; }
+  .gap-y { border-top: 2px solid var(--color-ink); padding-top: 4px; line-height: 1.4; }
+  .js .slide:not(.is-on) .gap-missing { height: 0; }
+  .story .gap .huge { font-size: clamp(2.9rem, 1.9rem + 4.2vw, 6rem); color: var(--red); }
+  .story .gap .huge small { font-size: max(0.28em, 1rem); }
+  .gap-note { margin-top: 12px; max-width: 16ch; text-wrap: balance; font-weight: 800; font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.25rem); line-height: 1.25; }
+</style>
