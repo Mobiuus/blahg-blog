@@ -54,8 +54,10 @@ const activities = [
     figure: "+10",
     unit: "événements organisés",
     photos: [
+      // La première est derrière les deux autres.
+      { src: "quais-de-seine", alt: "Rencontre de la communauté sur les quais de Seine, à la tombée de la nuit" },
       { src: "universite-ete", alt: "Intervention sur scène à l'Université d'été de la finance de demain, en 2024" },
-      { src: "conference", alt: "Conférence sur le rôle de la finance dans la transition agricole" },
+      { src: "table-ronde", alt: "Table ronde avec cinq intervenants à l'Académie du Climat" },
     ],
   },
 ];
@@ -162,7 +164,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
           <ol aria-hidden="true">{activities.map((x) => <li class:list={[x === a && "on"]}>{x.name}</li>)}</ol>
           <div class="act">
             <h2 class="sr-only">{a.name}</h2>
-            <div class:list={["photos", a.photos?.length === 2 && "is-pair"]}>
+            <div class:list={["photos", a.photos?.length === 3 && "is-stack"]}>
               {a.fan && <img class="fan" src={a.fan.src} alt={a.fan.alt} width="1000" height="530" />}
               {a.photos?.map((f) => <img src={`/activites/${f.src}.jpg`} alt={f.alt} width="960" height="640" />)}
             </div>
@@ -291,10 +293,11 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 16px 36px -18px #0b1f2180; transform: rotate(2.5deg); }
   .slide:nth-child(even) .photos img { border-color: var(--green); }
   .slide .photos img.fan { aspect-ratio: auto; height: 100%; object-fit: contain; object-position: left center; border: 0; border-radius: 0; box-shadow: none; transform: none; }
-  .photos.is-pair { position: relative; }
-  .photos.is-pair img { position: absolute; width: 74%; }
-  .photos.is-pair img:first-child { left: 0; top: 0; transform: rotate(-3deg); }
-  .photos.is-pair img:last-child { right: 0; bottom: 0; transform: rotate(3deg); }
+  .photos.is-stack { position: relative; }
+  .photos.is-stack img { position: absolute; width: 74%; }
+  .photos.is-stack img:nth-child(1) { right: 0; top: 0; transform: rotate(5deg); }
+  .photos.is-stack img:nth-child(2) { left: 0; top: 6%; transform: rotate(-3deg); }
+  .photos.is-stack img:nth-child(3) { right: 0; bottom: 0; transform: rotate(3deg); }
   @media (min-width: 701px) {
     /* La colonne de droite est hors flux : la citation et la liste ne bougent jamais. */
     .slide.is-raison .slide-in { grid-template-columns: minmax(0, 1180px); }
@@ -302,9 +305,10 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .is-raison .statement { max-width: 57%; }
     .act { position: absolute; right: 0; top: 0; width: 39%; }
     .photos { --ph: min(34vh, 24vw, 310px); height: var(--ph); width: min(100%, calc(var(--ph) * 1.5)); margin-bottom: 10px; }
-    .photos.is-pair { width: 100%; }
+    .photos.is-stack { width: min(100%, calc(var(--ph) * 1.72)); }
     .photos:has(.fan) { width: 100%; }
-    .photos.is-pair img { width: min(74%, calc(var(--ph) * 1.14)); }
+    .photos.is-stack img { width: min(60%, calc(var(--ph) * 1.05)); }
+    .photos.is-stack img:nth-child(1) { width: min(50%, calc(var(--ph) * 0.88)); }
   }
   .act { display: grid; gap: 14px; font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
   .story .act-fig { font: 800 clamp(2rem, 1.5rem + 2vw, 3.2rem) / 1 var(--font-display); letter-spacing: -0.04em; color: var(--dark); }
@@ -320,8 +324,10 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .act { font-size: 1rem; line-height: 1.45; gap: 8px; }
     .acts { position: relative; }
     .photos { position: absolute; right: 0; top: 4px; width: calc(100% - 208px); }
-    .photos.is-pair { position: absolute; aspect-ratio: 1 / 1; }
-    .photos.is-pair img { width: 92%; }
+    .photos.is-stack { position: absolute; aspect-ratio: 1 / 1; }
+    .photos.is-stack img { width: 80%; }
+    .photos.is-stack img:nth-child(1) { width: 72%; top: -4%; }
+    .photos.is-stack img:nth-child(2) { top: 20%; }
     .photos img { border-width: 4px; border-radius: 12px; }
     .chart-title { font-size: 0.8125rem; margin-bottom: 12px; }
   }
