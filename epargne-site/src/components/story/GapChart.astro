@@ -19,14 +19,10 @@ const total = invested + missing;
       <span class="gap-y">2030</span>
     </div>
   </div>
-  <div>
-    <p class="huge">+81,5<small>Md€ par an</small></p>
-    <p class="gap-note">Il faut plus que doubler l'effort de 2024</p>
-  </div>
 </div>
 
 <style is:global>
-  .gap { --plot: calc(var(--chart) - 62px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(18px, 4vw, 44px); align-items: center; }
+  .gap { --plot: calc(var(--chart) - 62px); max-width: 460px; }
   .gap-bars { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vw, 24px); align-items: end; height: var(--chart); }
   .gap-col { display: grid; text-align: center; font-weight: 800; }
   .gap-v { font-size: clamp(0.8rem, 0.7rem + 0.5vw, 1.1rem); line-height: 1.4; white-space: nowrap; }
@@ -35,7 +31,4 @@ const total = invested + missing;
   .gap-missing + .gap-done { border-radius: 0; }
   .gap-y { border-top: 2px solid var(--color-ink); padding-top: 4px; line-height: 1.4; }
   .js .slide:not(.is-on) .gap-missing { height: 0; }
-  .story .gap .huge { font-size: clamp(2.9rem, 1.9rem + 4.2vw, 6rem); color: var(--red); }
-  .story .gap .huge small { font-size: max(0.28em, 1rem); }
-  .gap-note { margin-top: 12px; max-width: 16ch; text-wrap: balance; font-weight: 800; font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.25rem); line-height: 1.25; }
 </style>
