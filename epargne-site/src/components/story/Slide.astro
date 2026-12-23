@@ -2,14 +2,22 @@
 interface Props {
   /** Diapositive à graphique : titre, graphique et texte restent alignés d'une diapo à l'autre. */
   chart?: boolean;
+  /** Garde le constat affiché en haut, à la même place sur toutes ces diapositives. */
+  constat?: boolean;
 }
-const { chart = false } = Astro.props;
+const { chart = false, constat = false } = Astro.props;
 ---
 
-<section class:list={["slide", chart && "has-chart"]}>
+<section class:list={["slide", chart && "has-chart", constat && "has-constat"]}>
   <div class="slide-in">
     {chart ? (
       <Fragment>
+        {constat && (
+          <div class="slide-constat">
+            <p class="eyebrow">Le constat</p>
+            <p class="constat">La finance ne s'inscrit aujourd'hui pas dans les limites planétaires de notre monde</p>
+          </div>
+        )}
         <div class="slide-head"><slot name="head" /></div>
         <div class="slide-chart"><slot /></div>
         <div class="slide-text"><slot name="text" /></div>
