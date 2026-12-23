@@ -1,0 +1,232 @@
+---
+import Layout from "../components/Layout.astro";
+import Slide from "../components/story/Slide.astro";
+import BankChart from "../components/story/BankChart.astro";
+import { fr } from "../components/story/format";
+import WorldChart from "../components/story/WorldChart.astro";
+
+
+// Banking on Climate Chaos 2026, « Oil & Gas Expansion » : somme des trois tableaux
+// (exploration-production + transport et GNL + centrales à gaz), année 2025, en Md$.
+const banks = [
+  { name: "Société Générale", value: 9.4 }, // 2,6 + 4,2 + 2,6
+  { name: "Crédit Agricole", value: 5.6 }, //  0,7 + 3,7 + 1,2
+  { name: "BPCE", value: 5.5 }, //             1,6 + 2,7 + 1,2
+  { name: "BNP Paribas", value: 3.9 }, //      0,1 + 1,5 + 2,3
+  { name: "Crédit Mutuel", value: 0 }, //      0,0 + 0,0 + 0,0
+];
+const banksTotal = banks.reduce((s, b) => s + b.value, 0);
+
+// Financements fossiles des 65 plus grandes banques mondiales, en Md$.
+const world = [
+  { year: 2021, value: 906.4 },
+  { year: 2022, value: 804.1 },
+  { year: 2023, value: 726.6 },
+  { year: 2024, value: 842.6 },
+  { year: 2025, value: 906.4 },
+];
+const last = world[world.length - 1].value;
+const base = world.find((w) => w.year === 2023)!.value;
+const totalGrowth = (last / base - 1) * 100;
+const yearlyGrowth = (Math.sqrt(last / base) - 1) * 100; // moyenne composée sur 2 ans
+
+const activities = [
+  { name: "Sensibilisation", text: "Démystifier la finance, et les acteurs et solutions qui la rendent durable, auprès du grand public, afin de lui donner les clés pour agir à l'échelle collective et personnelle." },
+  { name: "Formation", text: "Former des étudiants et jeunes actifs pour les outiller et les (ré)orienter vers des carrières dans la finance durable, pour qu'ils deviennent les talents dont la transition a besoin." },
+  { name: "Plaidoyer", text: "Travailler avec les écoles d'études supérieures et les pouvoirs publics pour une intégration systématique des enjeux de durabilité dans la finance." },
+  { name: "Communauté", text: "Faire vivre une communauté pour catalyser les opportunités entre les différents acteurs (réseautage, offres d'emploi, bonnes pratiques, etc.)." },
+];
+const dots = Array.from({ length: 100 }, (_, i) => i);
+---
+
+<Layout
+  title="Le constat · re.boot"
+  description="La finance ne s'inscrit pas aujourd'hui dans les limites planétaires. Le constat, notre vision et nos activités."
+>
+  <div class="story">
+    <Slide><h1 class="statement">En finançant des projets <em>climaticides et néfastes</em> pour les sociétés, le système financier met en danger notre avenir collectif</h1><p class="cue">Faites défiler <span aria-hidden="true">↓</span></p></Slide>
+
+    <Slide chart>
+      <Fragment slot="head"><p class="eyebrow">Le constat</p><h2>La finance ne s'inscrit aujourd'hui pas dans les limites planétaires de notre monde</h2></Fragment>
+      <BankChart banks={banks} empty />
+      <p slot="text">Les financiers financent massivement les fossiles…</p>
+    </Slide>
+
+    <Slide chart>
+      <p slot="head" class="big">+{fr(banksTotal)} Md$</p>
+      <BankChart banks={banks} />
+      <Fragment slot="text">
+        <p>C'est le montant accordé par les grandes banques françaises à l'expansion du pétrole et du gaz en 2025.</p>
+        <p class="src">Source : <a href="https://www.bankingonclimatechaos.org/" rel="noopener">rapport « Banking on Climate Chaos » 2026</a>, somme des tableaux exploration-production, transport et GNL, centrales à gaz.</p>
+      </Fragment>
+    </Slide>
+
+    <Slide chart>
+      <h2 slot="head">… et se détournent des plans de transition…</h2>
+      <p class="nzba-name"><span>Net-Zero</span><br /><span>Banking</span><br /><span>Alliance</span></p>
+      <p slot="text">La Net-Zero Banking Alliance a annoncé l'arrêt de ses activités en octobre 2025.</p>
+    </Slide>
+
+    <Slide chart>
+      <h2 slot="head">Depuis 2023, les 65 plus grandes banques mondiales ont augmenté leurs financements aux fossiles</h2>
+      <WorldChart world={world} />
+      <p slot="text">En 2023, elles avaient accordé {fr(base)} Md$ aux énergies fossiles.</p>
+    </Slide>
+
+    <Slide chart>
+      <p slot="head" class="big">+{fr(yearlyGrowth)} % par an en moyenne</p>
+      <WorldChart world={world} growth />
+      <Fragment slot="text">
+        <p>Ce chiffre est passé à {fr(world[3].value)} Md$ en 2024 et {fr(last)} Md$ en 2025, soit +{fr(totalGrowth)} % en deux ans.</p>
+        <p class="src">Source : rapport « Banking on Climate Chaos » 2026.</p>
+      </Fragment>
+    </Slide>
+
+    <Slide chart>
+      <h2 slot="head">… pendant ce temps, les financements de la transition restent largement insuffisants</h2>
+      <div class="gap">
+        <p class="huge">+81,5<small>Md€ par an</small></p>
+        <div class="gap-line" aria-hidden="true"><span>2024</span><i></i><span>2030</span></div>
+      </div>
+      <Fragment slot="text">
+        <p>C'est le supplément d'investissements bas-carbone annuels à atteindre en France d'ici 2030, par rapport à 2024, pour tenir nos objectifs climatiques.</p>
+        <p class="src">Source : DG Trésor, Stratégie pluriannuelle des financements de la transition (SPAFTE), 2026.</p>
+      </Fragment>
+    </Slide>
+
+    <Slide><p class="eyebrow">Notre vision</p><h2 class="statement">La finance est un outil : il est urgent de <em>stopper</em> certains flux financiers et de les <b>réorienter</b> vers des projets de transition</h2></Slide>
+
+    <Slide><p class="eyebrow">Notre raison d'être</p><blockquote class="statement">« Donner les clés aux acteurs de la finance pour vivre dans un monde <b>soutenable</b> »</blockquote></Slide>
+
+    <Slide chart>
+      <p slot="head" class="big">5 %</p>
+      <div class="dots" aria-hidden="true">{dots.map((i) => <i class:list={[i < 5 && "red"]}></i>)}</div>
+      <Fragment slot="text">
+        <p>des formations en finance en France intègrent les enjeux écologiques…</p>
+        <p class="src">Source : The Shift Project, ClimatSup Finance, 2022.</p>
+      </Fragment>
+    </Slide>
+
+    <Slide chart>
+      <p slot="head" class="big teal">75 %</p>
+      <div class="dots" aria-hidden="true">{dots.map((i) => <i class:list={[i < 75 && "dark"]}></i>)}</div>
+      <Fragment slot="text">
+        <p>… alors que 75 % des étudiants en finance interrogés souhaitent que les enjeux de la transition écologique soient davantage enseignés.</p>
+        <p class="src">Source : WWF France et Pour un Réveil Écologique, 2022.</p>
+      </Fragment>
+    </Slide>
+
+    {activities.map((a, i) => (
+      <Slide chart>
+        <p slot="head" class="intro">Pour atteindre cet objectif, re.boot se concentre sur 4 activités :</p>
+        <div class="acts">
+          <h2 class="sr-only">{a.name}</h2>
+          <ol aria-hidden="true">{activities.map((x, j) => <li class:list={[i === j && "on"]}>{x.name}</li>)}</ol>
+        </div>
+        <p slot="text">{a.text}</p>
+      </Slide>
+    ))}
+
+    <Slide>
+      <p class="eyebrow">Nos activités en quelques chiffres</p>
+      <div class="figures">
+        <div><p class="fig">+500</p><p>participants ayant suivi nos programmes de formation et de sensibilisation, ainsi qu'une centaine d'intervenants experts reconnus du secteur</p></div>
+        <div><p class="fig">+60</p><p>programmes dispensés au sein d'universités, d'IAE et d'écoles de commerce analysés dans une première étude</p></div>
+        <div><p class="fig">10</p><p>bénévoles environ dans l'équipe, étudiants et jeunes actifs</p></div>
+      </div>
+    </Slide>
+  </div>
+</Layout>
+
+<script>
+  // Lance l'animation d'une diapositive quand elle recouvre la moitié de l'écran.
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)),
+    { rootMargin: "0px 0px -50% 0px" }
+  );
+  document.querySelector(".story")?.classList.add("js");
+  document.querySelectorAll(".slide").forEach((s) => io.observe(s));
+</script>
+
+<style is:global>
+  .story { --green: var(--color-teal-100); --dark: var(--color-teal-900); --red: var(--color-red-600); --chart: clamp(230px, 40vh, 380px); }
+
+  /* Effet rideau : le contenu est fixe, chaque diapositive le découpe en défilant. */
+  .slide { position: relative; height: 160vh; clip-path: inset(0); background: #fff; }
+  .slide:nth-child(odd) { background: var(--green); }
+  .slide-in { position: fixed; inset: 0; padding: 84px var(--gutter) 24px; display: grid; justify-content: center; grid-template-columns: minmax(0, 1040px); align-content: center; }
+  .slide.has-chart .slide-in { grid-template-columns: minmax(0, 680px); grid-template-rows: minmax(0, 1fr) var(--chart) minmax(0, 1fr); align-content: stretch; gap: 26px; }
+  .slide-head { align-self: end; display: grid; gap: 14px; }
+  .slide-chart { display: grid; align-content: center; }
+  .slide-text { display: grid; gap: 12px; align-content: start; font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
+
+  .story h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.15; }
+  .story .statement { margin: 0; max-width: 22ch; font: 800 clamp(2rem, 1.1rem + 3.4vw, 4rem) / 1.08 var(--font-display); letter-spacing: -0.03em; }
+  .story .eyebrow + .statement { margin-top: 24px; }
+  .story em { font-style: normal; color: var(--red); }
+  .story .statement b { font-weight: inherit; color: var(--color-teal-700); }
+  .story .cue { margin-top: 40px; font-weight: 700; color: var(--dark); }
+  .story .intro { font-weight: 700; color: var(--dark); }
+  .story .big { font: 800 clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem) / 1 var(--font-display); letter-spacing: -0.03em; color: var(--red); }
+  .story .big.teal { color: var(--color-teal-700); }
+  .story .src { font-size: 0.8125rem; font-weight: 400; color: var(--color-ink-soft); }
+  .chart-title { font-weight: 700; font-size: 0.9rem; line-height: 1.35; color: var(--dark); margin-bottom: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .bank-rows { display: grid; gap: clamp(8px, 1.4vh, 14px); }
+  .bank { display: grid; grid-template-columns: 9.5rem 1fr 3rem; align-items: center; gap: 14px; }
+  .bank-n { font-weight: 700; }
+  .bank-track { height: clamp(24px, 4.4vh, 40px); border-left: 2px solid var(--color-ink); }
+  .bank-bar { display: block; height: 100%; width: var(--w); background: var(--color-red-500); border-radius: 0 6px 6px 0; transition: width 0.9s var(--ease-out); }
+  .bank-v { font-weight: 800; }
+  .js .slide:not(.is-on) .bank-bar { width: 0; }
+
+  .nzba-name { font: 800 clamp(3rem, 2rem + 5vw, 6.4rem) / 1 var(--font-display); letter-spacing: -0.04em; color: var(--dark); }
+  .nzba-name span { background: linear-gradient(var(--color-red-500), var(--color-red-500)) 0 58% / 100% 0.09em no-repeat; transition: background-size 0.8s 0.2s var(--ease-out); }
+  .js .slide:not(.is-on) .nzba-name span { background-size: 0 0.09em; }
+
+  .cols-chart { --plot: calc(var(--chart) - 96px); display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.6vw, 20px); align-items: end; }
+  .col { display: grid; text-align: center; }
+  .col-v { font-weight: 800; font-size: clamp(0.8rem, 0.7rem + 0.5vw, 1.1rem); line-height: 1.3; }
+  .col-bar { height: calc(var(--h) * var(--plot)); margin-top: 4px; background: var(--color-teal-700); border-radius: 6px 6px 0 0; }
+  .col-y { border-top: 2px solid var(--color-ink); padding-top: 4px; font-weight: 700; line-height: 1.4; }
+  .growth .recent .col-bar { background: var(--color-red-500); }
+  .growth .col:not(.recent) .col-bar { opacity: 0.3; }
+
+  .story .huge { font: 800 clamp(4.2rem, 2.6rem + 7vw, 8.4rem) / 0.95 var(--font-display); letter-spacing: -0.05em; color: var(--dark); }
+  .huge small { display: block; margin-top: 10px; font-size: 0.28em; letter-spacing: -0.01em; }
+  .gap-line { margin-top: 26px; display: flex; align-items: center; gap: 14px; font-weight: 800; }
+  .gap-line i { flex: 1; height: 4px; background: var(--color-red-500); transform-origin: left; transition: transform 1s 0.2s var(--ease-out); }
+  .js .slide:not(.is-on) .gap-line i { transform: scaleX(0); }
+
+  .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3%; width: var(--chart); max-width: 100%; aspect-ratio: 1; }
+  .dots i { border-radius: 50%; background: #06626b26; }
+  .dots .red { background: var(--color-red-500); }
+  .dots .dark { background: var(--color-teal-700); }
+
+  .acts ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .acts li { font: 800 clamp(2.2rem, 1.5rem + 3vw, 4.2rem) / 1.1 var(--font-display); letter-spacing: -0.035em; color: #063f4533; }
+  .acts li.on { color: var(--red); }
+
+  .figures { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); }
+  .figures > div { border-top: 4px solid var(--color-red-500); padding-top: 20px; display: grid; gap: 12px; align-content: start; }
+  .story .fig { font: 800 clamp(3rem, 2rem + 4vw, 6rem) / 0.95 var(--font-display); letter-spacing: -0.05em; color: var(--dark); }
+
+  @media (max-width: 700px) {
+    .story { --chart: clamp(210px, 33vh, 290px); }
+    .slide.has-chart .slide-in { gap: 18px; }
+    .slide-text { font-size: 1rem; }
+    .bank { grid-template-columns: 7.4rem 1fr 2rem; gap: 10px; font-size: 0.875rem; }
+    .bank-track { height: 24px; }
+    .chart-title { font-size: 0.8125rem; margin-bottom: 12px; }
+    .figures { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+    .figures > div { font-size: 0.95rem; line-height: 1.45; padding-top: 14px; gap: 6px; }
+  }
+  /* Écran trop bas (téléphone à l'horizontale) : diapositives classiques, rien n'est coupé. */
+  @media (max-height: 640px) {
+    .slide { height: auto; clip-path: none; }
+    .slide-in { position: static; min-height: 100vh; }
+    .slide.has-chart .slide-in { grid-template-rows: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .story * { transition: none !important; } }
+</style>
