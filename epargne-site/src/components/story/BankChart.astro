@@ -1,0 +1,21 @@
+---
+import { fr } from "./format";
+interface Props {
+  banks: { name: string; value: number }[];
+  /** Affiche seulement les noms, avant de révéler les montants. */
+  empty?: boolean;
+}
+const { banks, empty = false } = Astro.props;
+const max = Math.max(...banks.map((b) => b.value));
+---
+
+<p class="chart-title">Financements à l'expansion du pétrole et du gaz, 2025, en Md$</p>
+<div class="bank-rows" role="img" aria-label={banks.map((b) => (empty ? b.name : `${b.name} : ${fr(b.value)} milliards de dollars`)).join(" ; ")}>
+  {banks.map((b) => (
+    <div class="bank">
+      <span class="bank-n">{b.name}</span>
+      <span class="bank-track">{!empty && <span class="bank-bar" style={`--w:${(b.value / max) * 100}%`} />}</span>
+      <span class="bank-v">{!empty && fr(b.value)}</span>
+    </div>
+  ))}
+</div>

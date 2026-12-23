@@ -1,0 +1,20 @@
+---
+import { fr } from "./format";
+interface Props {
+  world: { year: number; value: number }[];
+  /** Met en avant la hausse depuis 2023. */
+  growth?: boolean;
+}
+const { world, growth = false } = Astro.props;
+---
+
+<p class="chart-title">Financements fossiles des 65 plus grandes banques mondiales, en Md$</p>
+<div class:list={["cols-chart", growth && "growth"]} role="img" aria-label={world.map((w) => `${w.year} : ${fr(w.value)} milliards de dollars`).join(" ; ")}>
+  {world.map((w) => (
+    <div class:list={["col", w.year >= 2023 && "recent"]}>
+      <span class="col-v">{fr(w.value)}</span>
+      <span class="col-bar" style={`--h:${w.value / 1000}`}></span>
+      <span class="col-y">{w.year}</span>
+    </div>
+  ))}
+</div>
