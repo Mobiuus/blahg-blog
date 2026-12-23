@@ -4,17 +4,18 @@ interface Props {
   chart?: boolean;
   /** Garde le constat affiché en haut, à la même place sur toutes ces diapositives. */
   constat?: boolean;
+  /** Raison d'être et liste des activités, ancrées en haut. */
+  raison?: boolean;
 }
-const { chart = false, constat = false } = Astro.props;
+const { chart = false, constat = false, raison = false } = Astro.props;
 ---
 
-<section class:list={["slide", chart && "has-chart", constat && "has-constat"]}>
+<section class:list={["slide", chart && "has-chart", constat && "has-constat", raison && "is-raison"]}>
   <div class="slide-in">
     {chart ? (
       <Fragment>
         {constat && (
           <div class="slide-constat">
-            <p class="eyebrow">Le constat</p>
             <p class="constat">La finance ne s'inscrit aujourd'hui pas dans les limites planétaires de notre monde</p>
           </div>
         )}

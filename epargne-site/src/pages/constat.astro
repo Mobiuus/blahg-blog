@@ -14,7 +14,6 @@ const banks = [
   { name: "Crédit Agricole", value: 5.6 }, //  0,7 + 3,7 + 1,2
   { name: "BPCE", value: 5.5 }, //             1,6 + 2,7 + 1,2
   { name: "BNP Paribas", value: 3.9 }, //      0,1 + 1,5 + 2,3
-  { name: "Crédit Mutuel", value: 0 }, //      0,0 + 0,0 + 0,0
 ];
 const banksTotal = banks.reduce((s, b) => s + b.value, 0);
 
@@ -28,7 +27,6 @@ const world = [
 ];
 const last = world[world.length - 1].value;
 const base = world.find((w) => w.year === 2023)!.value;
-const totalGrowth = (last / base - 1) * 100;
 const yearlyGrowth = (Math.sqrt(last / base) - 1) * 100; // moyenne composée sur 2 ans
 
 const activities = [
@@ -37,30 +35,22 @@ const activities = [
     text: "Démystifier la finance, et les acteurs et solutions qui la rendent durable, auprès du grand public, afin de lui donner les clés pour agir à l'échelle collective et personnelle.",
     figure: "+200",
     unit: "participants",
-    program: "Programme Épargne",
-    detail: "2 sessions de 3 h pour échanger et vulgariser les sujets d'épargne durable auprès du grand public.",
   },
   {
     name: "Formation",
     text: "Former des étudiants et jeunes actifs pour les outiller et les (ré)orienter vers des carrières dans la finance durable, pour qu'ils deviennent les talents dont la transition a besoin.",
     figure: "+300",
     unit: "alumni",
-    program: "Bootcamp",
-    detail: "8 sessions d'échange et de formation avec des professionnels et des études de cas.",
   },
   {
     name: "Plaidoyer",
     text: "Travailler avec les écoles d'études supérieures et les pouvoirs publics pour une intégration systématique des enjeux de durabilité dans la finance.",
     figure: "+60",
     unit: "masters analysés",
-    detail: "Des masters dispensés au sein d'universités, d'IAE et d'écoles de commerce.",
   },
   {
     name: "Communauté",
     text: "Faire vivre une communauté pour catalyser les opportunités entre les différents acteurs (réseautage, offres d'emploi, bonnes pratiques, etc.).",
-    figure: "+600",
-    unit: "personnes",
-    detail: "Un écosystème qui grandit depuis nos débuts en 2021.",
   },
 ];
 const dots = Array.from({ length: 100 }, (_, i) => i);
@@ -82,7 +72,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
       <BankChart banks={banks} />
       <Fragment slot="text">
         <p>C'est le montant accordé par les grandes banques françaises à l'expansion du pétrole et du gaz en 2025.</p>
-        <p class="src">Source : <a href="https://www.bankingonclimatechaos.org/" rel="noopener">rapport « Banking on Climate Chaos » 2026</a>, somme des tableaux exploration-production, transport et GNL, centrales à gaz.</p>
+        <p class="src">Source : <a href="https://www.bankingonclimatechaos.org/" rel="noopener">rapport « Banking on Climate Chaos » 2026</a>.</p>
       </Fragment>
     </Slide>
 
@@ -94,19 +84,19 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
     <Slide chart constat>
       <Fragment slot="head">
-        <h2>Depuis 2023, les 65 plus grandes banques mondiales ont augmenté leurs financements aux fossiles</h2>
-        <p class="big">+{fr(yearlyGrowth)} % par an en moyenne</p>
+        <h2>Les 65 plus grandes banques mondiales ont augmenté leurs financements aux fossiles</h2>
+        <p class="big">+{fr(yearlyGrowth)} % par an en moyenne depuis 2023</p>
       </Fragment>
       <WorldChart world={world} />
-      <Fragment slot="text">
-        <p>En 2023, elles avaient accordé {fr(base)} Md$ aux fossiles. Ce chiffre est passé à {fr(world[3].value)} Md$ en 2024 et {fr(last)} Md$ en 2025, soit +{fr(totalGrowth)} % en deux ans.</p>
-        <p class="src">Source : rapport « Banking on Climate Chaos » 2026.</p>
-      </Fragment>
+      <p slot="text" class="src">Source : rapport « Banking on Climate Chaos » 2026.</p>
     </Slide>
 
     <Slide chart constat>
       <h2 slot="head">… pendant ce temps, les financements de la transition restent largement insuffisants…</h2>
-      <p class="huge">+81,5<small>Md€ par an</small></p>
+      <div class="gap">
+        <p class="huge">+81,5<small>Md€ par an</small></p>
+        <img src="/spafte-2026.jpg" alt="Couverture de la Stratégie pluriannuelle des financements de la transition écologique et de la politique énergétique nationale (SPAFTE), édition 2026" width="226" height="325" />
+      </div>
       <Fragment slot="text">
         <p>C'est le supplément d'investissements bas-carbone annuels à atteindre en France d'ici 2030, par rapport à 2024, pour tenir nos objectifs climatiques.</p>
         <p class="src">Source : DG Trésor, Stratégie pluriannuelle des financements de la transition (SPAFTE), 2026.</p>
@@ -139,22 +129,21 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
 
     <Slide><p class="eyebrow">Notre vision</p><h2 class="statement">La finance est un outil : il est urgent de <em>stopper</em> certains flux financiers et de les <b>réorienter</b> vers des projets de transition</h2></Slide>
 
-    <Slide><p class="eyebrow">Notre raison d'être</p><blockquote class="statement">« Donner les clés aux acteurs de la finance pour vivre dans un monde <b>soutenable</b> »</blockquote></Slide>
-
-    {activities.map((a, i) => (
-      <Slide chart>
-        <p slot="head" class="intro">Pour atteindre cet objectif, re.boot se concentre sur 4 activités :</p>
+    {/* La raison d'être et la liste restent en place ; chaque diapositive allume une activité. */}
+    {[null, ...activities].map((a) => (
+      <Slide raison>
+        <p class="eyebrow">Notre raison d'être</p>
+        <blockquote class="statement">« Donner les clés aux acteurs de la finance pour vivre dans un monde <b>soutenable</b> »</blockquote>
         <div class="acts">
-          <h2 class="sr-only">{a.name}</h2>
-          <ol aria-hidden="true">{activities.map((x, j) => <li class:list={[i === j && "on"]}>{x.name}</li>)}</ol>
+          <ol class:list={[a && "has-on"]} aria-hidden={a ? "true" : undefined}>{activities.map((x) => <li class:list={[x === a && "on"]}>{x.name}</li>)}</ol>
+          {a && (
+            <div class="act">
+              <h2 class="sr-only">{a.name}</h2>
+              {a.figure && <p class="act-fig">{a.figure} <small>{a.unit}</small></p>}
+              <p>{a.text}</p>
+            </div>
+          )}
         </div>
-        <Fragment slot="text">
-          <p>{a.text}</p>
-          <div class="program">
-            <p class="program-fig">{a.figure}<small>{a.unit}</small></p>
-            <p>{a.program && <strong>{a.program}</strong>}{a.detail}</p>
-          </div>
-        </Fragment>
       </Slide>
     ))}
     </div>
@@ -214,8 +203,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   /* Constat répété à l'identique : au passage du rideau, il paraît immobile. */
   .slide.has-constat .slide-in { grid-template-rows: auto minmax(min-content, 1fr) var(--chart) minmax(min-content, 1fr); gap: 20px; }
   .slide.has-constat { --chart: clamp(200px, 33vh, 340px); }
-  .slide-constat { padding-bottom: 14px; border-bottom: 2px solid var(--color-red-500); display: grid; gap: 8px; }
-  .constat { font: 800 clamp(1.05rem, 0.9rem + 0.7vw, 1.45rem) / 1.2 var(--font-display); letter-spacing: -0.015em; }
+  .constat { font: 800 min(clamp(1.3rem, 1rem + 1.5vw, 2.2rem), 4.6vh) / 1.1 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
   .slide.has-constat h2 { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem); }
   .slide.has-constat .big { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem); }
   .slide-head { align-self: end; display: grid; gap: 14px; }
@@ -228,8 +216,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .story em { font-style: normal; color: var(--red); }
   .story .statement b { font-weight: inherit; color: var(--color-teal-700); }
   .story .cue { margin-top: 40px; font-weight: 700; color: var(--dark); }
-  .story .intro { font-weight: 700; color: var(--dark); }
-  .story .big { font: 800 clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem) / 1 var(--font-display); letter-spacing: -0.03em; color: var(--red); }
+  .story .big { text-wrap: balance; font: 800 clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem) / 1 var(--font-display); letter-spacing: -0.03em; color: var(--red); }
   .story .big.teal { color: var(--color-teal-700); }
   .story .src { font-size: 0.8125rem; font-weight: 400; color: var(--color-ink-soft); }
   .chart-title { font-weight: 700; font-size: 0.9rem; line-height: 1.35; color: var(--dark); margin-bottom: 16px; }
@@ -264,14 +251,20 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .dots .red { background: var(--color-red-500); }
   .dots .dark { background: var(--color-teal-700); }
 
-  .acts ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .acts li { font: 800 clamp(1.9rem, 1.4rem + 2.2vw, 3.6rem) / 1.1 var(--font-display); letter-spacing: -0.035em; color: #063f4533; }
-  .slide-in:has(.acts) { --chart: clamp(190px, 34vh, 320px); }
-  .program { margin-top: 6px; padding-top: 14px; border-top: 2px solid var(--color-red-500); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; font-size: 1rem; font-weight: 500; }
-  .program strong { display: block; color: var(--dark); }
-  .story .program-fig { font: 800 clamp(2rem, 1.5rem + 2vw, 3.2rem) / 1 var(--font-display); letter-spacing: -0.04em; color: var(--dark); }
-  .program-fig small { display: block; margin-top: 4px; font-size: 0.875rem; letter-spacing: 0; }
-  .acts li.on { color: var(--red); }
+  .gap { display: flex; align-items: center; gap: clamp(20px, 5vw, 64px); }
+  .gap img { width: auto; height: min(var(--chart), 325px); border-radius: 3px; box-shadow: 0 14px 34px -12px #0b1f2180; }
+
+  /* Raison d'être : ancrée en haut pour ne pas bouger d'une diapositive à l'autre. */
+  .slide.is-raison .slide-in { align-content: start; padding-top: clamp(104px, 17vh, 190px); }
+  .is-raison .statement { font-size: min(clamp(1.65rem, 1rem + 3.2vw, 3.7rem), 7.4vh); }
+  .acts { margin-top: clamp(24px, 5.5vh, 60px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(24px, 5vw, 72px); align-items: start; }
+  .acts ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .acts li { font: 800 min(clamp(1.7rem, 1.2rem + 2.2vw, 3.2rem), 6.6vh) / 1.12 var(--font-display); letter-spacing: -0.035em; color: var(--dark); }
+  .acts .has-on li { color: #063f4533; }
+  .acts .has-on li.on { color: var(--red); }
+  .act { display: grid; gap: 14px; font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
+  .story .act-fig { font: 800 clamp(2rem, 1.5rem + 2vw, 3.2rem) / 1 var(--font-display); letter-spacing: -0.04em; color: var(--dark); }
+  .act-fig small { font-size: 0.45em; letter-spacing: 0; }
 
   @media (max-width: 700px) {
     .story { --chart: clamp(210px, 33vh, 290px); }
@@ -279,16 +272,17 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .slide-text { font-size: 1rem; }
     .bank { grid-template-columns: 7.4rem 1fr 2rem; gap: 10px; font-size: 0.875rem; }
     .bank-track { height: 24px; }
+    .acts { grid-template-columns: 1fr; }
+    .act { font-size: 1rem; line-height: 1.45; gap: 8px; }
     .chart-title { font-size: 0.8125rem; margin-bottom: 12px; }
   }
   @media (min-height: 641px) {
-    .slide.has-constat .slide-in { padding-top: 96px; }
-    .slide.has-chart .slide-in:has(.acts) { grid-template-rows: minmax(min-content, 1fr) var(--chart) minmax(min-content, 2.4fr); }
+    .slide.has-constat .slide-in { padding-top: clamp(100px, 15vh, 170px); }
   }
   /* Téléphones courants : le constat, le chiffre et la source doivent tous tenir. */
   @media (max-width: 700px) and (min-height: 641px) {
     .slide.has-constat { --chart: clamp(178px, 28vh, 270px); }
-    .slide.has-constat .slide-in { padding: 90px var(--gutter) 14px; gap: 14px; }
+    .slide.has-constat .slide-in { padding: clamp(92px, 14vh, 130px) var(--gutter) 14px; gap: 14px; }
     .slide.has-constat h2 { font-size: 1.05rem; }
     .slide.has-constat .big { font-size: 1.6rem; }
     .has-constat .slide-head { gap: 8px; }
@@ -301,18 +295,16 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .slide-in { padding: 76px var(--gutter) 12px; }
     .slide.has-chart .slide-in { gap: 12px; }
     .slide.has-constat { --chart: clamp(140px, 27vh, 180px); }
-    .slide-in:has(.acts) { --chart: 118px; }
-    .slide-constat { padding-bottom: 8px; gap: 4px; }
-    .constat { font-size: 0.95rem; }
     .slide.has-constat h2 { font-size: 1rem; }
     .slide.has-constat .big { font-size: 1.5rem; }
-    .program { gap: 14px; padding-top: 8px; margin-top: 0; font-size: 0.8rem; line-height: 1.35; }
-    .story .program-fig { font-size: 1.7rem; }
-    .program-fig small { font-size: 0.72rem; }
+    .slide.is-raison .slide-in { padding-top: 84px; }
+    .acts { margin-top: 18px; row-gap: 14px; }
+    .act { font-size: 0.9rem; line-height: 1.4; gap: 6px; }
+    .story .act-fig { font-size: 1.7rem; }
     .slide-head { gap: 8px; }
     .story h2 { font-size: 1.2rem; }
     .story .big { font-size: 2rem; }
-    .story .statement { font-size: clamp(1.7rem, 7vh, 2.6rem); }
+    .slide:not(.is-raison) .statement { font-size: clamp(1.7rem, 7vh, 2.6rem); }
     .slide-text { font-size: 0.9rem; line-height: 1.4; gap: 8px; }
     .story .src { font-size: 0.72rem; line-height: 1.4; }
     .chart-title { font-size: 0.75rem; margin-bottom: 8px; }
@@ -322,22 +314,20 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     .cols-chart { --plot: calc(var(--chart) - 84px); }
     .nzba-name { font-size: 2.7rem; }
     .story .huge { font-size: 3.6rem; }
-    .acts li { font-size: 1.5rem; }
-    .acts ol { gap: 2px; }
   }
   /* Large et bas (petit portable, téléphone à l'horizontale) : graphique à droite. */
   @media (max-height: 640px) and (min-width: 701px) {
     .story { --chart: calc(100vh - 100px); }
     .slide.has-chart .slide-in { grid-template-columns: minmax(0, 420px) minmax(0, 560px); grid-template-rows: 1fr 1fr; column-gap: 48px; }
-    .slide.has-constat { --chart: calc(100vh - 170px); }
-    .slide-in:has(.acts) { --chart: calc(100vh - 100px); }
+    .slide.has-constat { --chart: calc(100vh - 190px); }
+    .slide.has-constat .slide-in, .slide.is-raison .slide-in { padding-top: clamp(80px, 17vh, 106px); }
+    .constat { font-size: min(2.2vw, 4.2vh); }
     .slide.has-constat .slide-in { grid-template-rows: auto 1fr 1fr; }
     .slide-constat { grid-column: 1 / 3; grid-row: 1; }
     .has-constat .slide-chart { grid-row: 2 / 4; }
     .has-constat .slide-head { grid-row: 2; }
     .has-constat .slide-text { grid-row: 3; }
-    .has-constat .dots { width: min(100%, 100vh - 180px); }
-    .acts li { font-size: clamp(1.8rem, 8vh, 2.8rem); }
+    .has-constat .dots { width: min(100%, 100vh - 200px); }
     .slide-chart { grid-column: 2; grid-row: 1 / 3; }
     .slide-head { grid-column: 1; grid-row: 1; }
     .slide-text { grid-column: 1; grid-row: 2; }
