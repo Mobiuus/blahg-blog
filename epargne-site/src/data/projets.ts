@@ -18,6 +18,8 @@ export interface Projet {
   /** Une photo, deux empilées ou quatre en mosaïque. */
   photos: Photo[];
   liens?: { label: string; href: string }[];
+  /** Élargit la carte, pour les photos carrées. */
+  large?: boolean;
   masque?: boolean;
 }
 
@@ -26,6 +28,7 @@ const tous: Projet[] = [
     annee: 2021,
     date: "2nd semestre",
     titre: "Quatre étudiants lancent re.boot",
+    large: true,
     texte: "Héloïse Broncard, Clara Madelin, Etienne Coltat et Melchior Mesnard viennent de quatre écoles de commerce et ne se connaissaient pas.",
     photos: [
       { src: "fondatrice-heloise", alt: "Héloïse Broncard", w: 198, h: 198 },
@@ -38,6 +41,7 @@ const tous: Projet[] = [
     annee: 2022,
     date: "mars – mai",
     titre: "Bootcamp #1",
+    large: true,
     texte: "Une première promotion de 25 participants, pour 8 sessions à l'Académie du Climat, à Paris.",
     photos: [{ src: "bootcamp-1", alt: "Participants du premier bootcamp assis en cercle face à un intervenant", w: 900, h: 900 }],
   },
@@ -115,7 +119,7 @@ const tous: Projet[] = [
     date: "9 fév.",
     titre: "Conférence de Laurent Babikian",
     texte: "« De la finance durable au capitalisme responsable », par le directeur monde des marchés de capitaux du CDP.",
-    photos: [{ src: "conference-babikian", alt: "Affiche de la conférence de Laurent Babikian", w: 720, h: 900 }],
+    photos: [{ src: "conference-babikian", alt: "Miniature de la conférence de Laurent Babikian à l'Académie du Climat", w: 480, h: 270 }],
     liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=v1WDvem3Tvk" }],
   },
   {
@@ -130,13 +134,14 @@ const tous: Projet[] = [
     date: "11 mars",
     titre: "Climat Libé Tour",
     texte: "« Écologie : la Bourse ou la vie ? » Etienne Coltat débat avec Benoît Hamon et l'économiste Eric Monnet.",
-    photos: [{ src: "climat-libe-tour", alt: "Table ronde du Climat Libé Tour à l'Académie du Climat", w: 1000, h: 667 }],
+    photos: [{ src: "climat-libe-tour", alt: "Miniature de la conférence « La Bourse ou la vie ? », avec un intervenant au micro", w: 480, h: 270 }],
     liens: [{ label: "Voir le programme", href: "https://www.liberation.fr/forums/le-climat-libe-tour-etape-2-direction-paris-decouvrez-le-programme-20230216_JRFG3RQ64BHOXMSTWW54MJNXWA/" }],
   },
   {
     annee: 2023,
     date: "mars – mai",
     titre: "Bootcamp #3",
+    large: true,
     texte: "25 places à l'Académie du Climat, avec notamment Lucie Pinson (Reclaim Finance) et Philippe Zaouati (Mirova).",
     photos: [{ src: "bootcamp-3", alt: "Affiche du bootcamp 3 avec les portraits de sept intervenants", w: 900, h: 900 }],
   },
@@ -144,6 +149,7 @@ const tous: Projet[] = [
     annee: 2023,
     date: "oct. – nov.",
     titre: "Bootcamp #4",
+    large: true,
     texte: "Avec des intervenants de Carbone 4, Citizen Capital, AXA Climate ou encore 2° Investing Initiative.",
     photos: [{ src: "bootcamp-4", alt: "Affiche du bootcamp 4 avec les portraits de sept intervenants", w: 900, h: 900 }],
   },
@@ -175,7 +181,8 @@ const tous: Projet[] = [
     date: "28 mars",
     titre: "Lancer un fonds à impact",
     texte: "Une conférence avec Judith-Laure Mamou-Mani (Mirova) et Laurent Babut (Ring Capital).",
-    photos: [{ src: "conference-fonds-impact", alt: "Affiche de la conférence « Lancer un fonds d'investissement à impact : genèse et challenges »", w: 1000, h: 707 }],
+    photos: [{ src: "conference-fonds-impact", alt: "Affiche de la conférence « Lancer un fonds d'investissement à impact : genèse et challenges »", w: 1100, h: 619 }],
+    liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=064gpeti0fQ" }],
   },
   {
     annee: 2024,
@@ -183,6 +190,14 @@ const tous: Projet[] = [
     titre: "Table ronde sur l'éducation financière",
     texte: "Noah Tot porte la voix de re.boot chez Finance Innovation, avec Train4ESG et l'Institut de la finance durable.",
     photos: [{ src: "table-ronde-esg", alt: "Trois intervenants en table ronde sur la scène de Finance Innovation", w: 975, h: 650 }],
+  },
+  {
+    annee: 2024,
+    date: "juin",
+    titre: "re.boot sur B Smart",
+    texte: "Quelles sont les attentes des étudiants et jeunes diplômés en finance concernant la RSE ?",
+    photos: [{ src: "bsmart", alt: "Plateau de B Smart, avec le bandeau « Les attentes des jeunes diplômés en finance »", w: 1100, h: 618 }],
+    liens: [{ label: "Voir l'émission", href: "https://www.youtube.com/watch?v=uiF_DENJPUw" }],
   },
   {
     annee: 2025,
@@ -202,8 +217,16 @@ const tous: Projet[] = [
     annee: 2025,
     date: "avril",
     titre: "Programme Épargne",
-    texte: "Né de la refonte d'Unlock : 4 sessions grand public pour comprendre et mobiliser son épargne.",
+    texte: "2 sessions de 3h pour échanger et démystifier les sujets d'épargne durable auprès du grand public.",
     photos: [{ src: "programme-epargne", alt: "Participants du programme Épargne réunis autour d'une fresque", w: 1000, h: 667 }],
+  },
+  {
+    annee: 2025,
+    date: "25 juin",
+    titre: "Mobiliser l'épargne pour la transition",
+    texte: "Une conférence pour accélérer les transitions écologiques et sociales, avec l'Opération Milliard, FAIR et Épinard.",
+    photos: [{ src: "conference-epargne", alt: "Affiche de la conférence « Mobiliser l'épargne pour accélérer les transitions écologiques et sociales »", w: 1100, h: 778 }],
+    liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=vgXoS1k2Y1E" }],
   },
 ];
 
