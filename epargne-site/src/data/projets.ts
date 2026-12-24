@@ -18,6 +18,8 @@ export interface Projet {
   /** Une photo, deux empilées ou quatre en mosaïque. */
   photos: Photo[];
   liens?: { label: string; href: string }[];
+  /** Élargit la carte, pour les photos carrées. */
+  large?: boolean;
   masque?: boolean;
 }
 
@@ -26,18 +28,20 @@ const tous: Projet[] = [
     annee: 2021,
     date: "2nd semestre",
     titre: "Quatre étudiants lancent re.boot",
+    large: true,
     texte: "Héloïse Broncard, Clara Madelin, Etienne Coltat et Melchior Mesnard viennent de quatre écoles de commerce et ne se connaissaient pas.",
     photos: [
       { src: "fondatrice-heloise", alt: "Héloïse Broncard", w: 198, h: 198 },
       { src: "fondatrice-clara", alt: "Clara Madelin", w: 360, h: 360 },
       { src: "fondateur-etienne", alt: "Etienne Coltat", w: 360, h: 360 },
-      { src: "fondateur-melchior", alt: "Melchior Mesnard", w: 360, h: 360 },
+      { src: "fondateur-melchior", alt: "Melchior Mesnard", w: 480, h: 480 },
     ],
   },
   {
     annee: 2022,
     date: "mars – mai",
     titre: "Bootcamp #1",
+    large: true,
     texte: "Une première promotion de 25 participants, pour 8 sessions à l'Académie du Climat, à Paris.",
     photos: [{ src: "bootcamp-1", alt: "Participants du premier bootcamp assis en cercle face à un intervenant", w: 900, h: 900 }],
   },
@@ -115,7 +119,7 @@ const tous: Projet[] = [
     date: "9 fév.",
     titre: "Conférence de Laurent Babikian",
     texte: "« De la finance durable au capitalisme responsable », par le directeur monde des marchés de capitaux du CDP.",
-    photos: [{ src: "conference-babikian", alt: "Affiche de la conférence de Laurent Babikian", w: 720, h: 900 }],
+    photos: [{ src: "conference-babikian", alt: "Miniature de la conférence de Laurent Babikian à l'Académie du Climat", w: 1100, h: 619 }],
     liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=v1WDvem3Tvk" }],
   },
   {
@@ -130,13 +134,14 @@ const tous: Projet[] = [
     date: "11 mars",
     titre: "Climat Libé Tour",
     texte: "« Écologie : la Bourse ou la vie ? » Etienne Coltat débat avec Benoît Hamon et l'économiste Eric Monnet.",
-    photos: [{ src: "climat-libe-tour", alt: "Table ronde du Climat Libé Tour à l'Académie du Climat", w: 1000, h: 667 }],
+    photos: [{ src: "climat-libe-tour", alt: "Miniature de la conférence « La Bourse ou la vie ? », avec un intervenant au micro", w: 480, h: 270 }],
     liens: [{ label: "Voir le programme", href: "https://www.liberation.fr/forums/le-climat-libe-tour-etape-2-direction-paris-decouvrez-le-programme-20230216_JRFG3RQ64BHOXMSTWW54MJNXWA/" }],
   },
   {
     annee: 2023,
     date: "mars – mai",
     titre: "Bootcamp #3",
+    large: true,
     texte: "25 places à l'Académie du Climat, avec notamment Lucie Pinson (Reclaim Finance) et Philippe Zaouati (Mirova).",
     photos: [{ src: "bootcamp-3", alt: "Affiche du bootcamp 3 avec les portraits de sept intervenants", w: 900, h: 900 }],
   },
@@ -144,6 +149,7 @@ const tous: Projet[] = [
     annee: 2023,
     date: "oct. – nov.",
     titre: "Bootcamp #4",
+    large: true,
     texte: "Avec des intervenants de Carbone 4, Citizen Capital, AXA Climate ou encore 2° Investing Initiative.",
     photos: [{ src: "bootcamp-4", alt: "Affiche du bootcamp 4 avec les portraits de sept intervenants", w: 900, h: 900 }],
   },
@@ -153,6 +159,14 @@ const tous: Projet[] = [
     titre: "Unlock #1",
     texte: "Quatre sessions pour les curieux·ses sans bagage en finance : en comprendre les rouages et savoir comment agir.",
     photos: [{ src: "unlock", alt: "Affiche du programme Unlock : « Une plongée initiatique dans l'univers de la finance durable »", w: 620, h: 390 }],
+  },
+  {
+    annee: 2023,
+    date: "30 oct.",
+    titre: "Lettre ouverte sur le label ISR",
+    texte: "re.boot cosigne un appel à la Première ministre : exclure du label les entreprises qui développent de nouveaux projets fossiles.",
+    photos: [{ src: "lettre-label-isr", alt: "Lettre ouverte « Pour un label ISR ambitieux », avec Reclaim Finance", w: 1100, h: 700 }],
+    liens: [{ label: "Lire la lettre", href: "https://reclaimfinance.org/site/2023/10/31/lettre-ouverte-a-elisabeth-borne-pour-un-label-isr-qui-ninstitutionnalise-pas-le-greenwashing/" }],
   },
   {
     annee: 2023,
@@ -169,13 +183,28 @@ const tous: Projet[] = [
     photos: [{ src: "cec", alt: "Deux intervenantes au micro lors de la CEC du monde financier. Photo : Thierry Mesnard", w: 1000, h: 667 }],
   },
 
-  // ── Repris du PowerPoint « Histoire de l'asso » (juin 2025) ──
+  {
+    annee: 2024,
+    date: "mars – avril",
+    titre: "Bootcamp #5",
+    texte: "Impact investing, financement public, décroissance : avec des intervenants de Quadia, Bpifrance et AXA Climate.",
+    photos: [{ src: "bootcamp-5", alt: "Affiche du bootcamp 5 avec les portraits de quatre intervenants", w: 750, h: 531 }],
+  },
   {
     annee: 2024,
     date: "28 mars",
     titre: "Lancer un fonds à impact",
     texte: "Une conférence avec Judith-Laure Mamou-Mani (Mirova) et Laurent Babut (Ring Capital).",
-    photos: [{ src: "conference-fonds-impact", alt: "Affiche de la conférence « Lancer un fonds d'investissement à impact : genèse et challenges »", w: 1000, h: 707 }],
+    photos: [{ src: "conference-fonds-impact", alt: "Affiche de la conférence « Lancer un fonds d'investissement à impact : genèse et challenges »", w: 1100, h: 619 }],
+    liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=064gpeti0fQ" }],
+  },
+  {
+    annee: 2024,
+    date: "22 avril",
+    titre: "Tribune dans Le Monde",
+    texte: "re.boot cosigne un appel au désinvestissement fossile des banques françaises.",
+    photos: [{ src: "tribune-banques", alt: "Tribune « Banques : sortir des énergies fossiles », dans Le Monde", w: 1100, h: 700 }],
+    liens: [{ label: "Lire la tribune", href: "https://www.lemonde.fr/idees/article/2024/04/22/energie-plus-les-banques-financent-les-energies-fossiles-moins-elles-aident-le-systeme-economique-a-sortir-de-sa-dependance_6229230_3232.html" }],
   },
   {
     annee: 2024,
@@ -183,6 +212,29 @@ const tous: Projet[] = [
     titre: "Table ronde sur l'éducation financière",
     texte: "Noah Tot porte la voix de re.boot chez Finance Innovation, avec Train4ESG et l'Institut de la finance durable.",
     photos: [{ src: "table-ronde-esg", alt: "Trois intervenants en table ronde sur la scène de Finance Innovation", w: 975, h: 650 }],
+  },
+  {
+    annee: 2024,
+    date: "juin",
+    titre: "re.boot sur B Smart",
+    texte: "Quelles sont les attentes des étudiants et jeunes diplômés en finance concernant la RSE ?",
+    photos: [{ src: "bsmart", alt: "Plateau de B Smart, avec le bandeau « Les attentes des jeunes diplômés en finance »", w: 1100, h: 618 }],
+  },
+  {
+    annee: 2024,
+    date: "août",
+    titre: "Universités d'Été de l'Économie de Demain",
+    texte: "Un atelier animé avec l'Observatoire de la Finance Durable : quelles priorités pour le nouveau gouvernement ?",
+    photos: [{ src: "ueed", alt: "Atelier « Repenser la finance », avec le Mouvement Impact France", w: 1100, h: 700 }],
+    liens: [{ label: "Voir le post", href: "https://www.linkedin.com/posts/rebootfr_ued24-ued-ued-activity-7244258015984386051-FaH8/" }],
+  },
+  {
+    annee: 2024,
+    date: "oct. – nov.",
+    titre: "Bootcamp #6",
+    large: true,
+    texte: "25 places à l'Académie du Climat, avec des intervenants du WWF, de Mirova, d'Ecofi ou encore d'Alter Kapitae.",
+    photos: [{ src: "bootcamp-6", alt: "Affiche du bootcamp 6 avec les portraits de six intervenants", w: 900, h: 900 }],
   },
   {
     annee: 2025,
@@ -193,17 +245,63 @@ const tous: Projet[] = [
   },
   {
     annee: 2025,
+    date: "mars – avril",
+    titre: "Bootcamp #7",
+    texte: "Les mercredis soirs à l'Académie du Climat, avec notamment France Nature Environnement, Alter Kapitae et EcoAct.",
+    photos: [{ src: "bootcamp-7", alt: "Affiche du bootcamp 7 avec les portraits de sept intervenants", w: 1100, h: 619 }],
+  },
+  {
+    annee: 2025,
     date: "mars – mai",
     titre: "Premier bootcamp à Bruxelles",
     texte: "9 sessions pour les jeunes qui veulent travailler dans l'écosystème européen.",
-    photos: [{ src: "bruxelles", alt: "Photo de groupe de la première promotion du bootcamp de Bruxelles", w: 900, h: 732 }],
+    photos: [{ src: "bruxelles", alt: "Affiche du premier bootcamp de Bruxelles avec les portraits de huit intervenants", w: 1100, h: 619 }],
   },
   {
     annee: 2025,
     date: "avril",
     titre: "Programme Épargne",
-    texte: "Né de la refonte d'Unlock : 4 sessions grand public pour comprendre et mobiliser son épargne.",
+    texte: "2 sessions de 3h pour échanger et démystifier les sujets d'épargne durable auprès du grand public.",
     photos: [{ src: "programme-epargne", alt: "Participants du programme Épargne réunis autour d'une fresque", w: 1000, h: 667 }],
+  },
+  {
+    annee: 2025,
+    date: "13 juin",
+    titre: "Tribune pour la transition juste",
+    texte: "Avec l'Opération Milliard, re.boot demande une garantie publique des investissements, lors de la Conférence de financement de l'ESS.",
+    photos: [{ src: "tribune-transition-juste", alt: "Tribune collective « Garantir la transition juste », avec l'Opération Milliard", w: 1100, h: 700 }],
+    liens: [{ label: "Lire le communiqué", href: "https://operation-milliard.org/garantir-la-transition-juste-communique-presse-130625/" }],
+  },
+  {
+    annee: 2025,
+    date: "25 juin",
+    titre: "Mobiliser l'épargne pour la transition",
+    texte: "Une conférence pour accélérer les transitions écologiques et sociales, avec l'Opération Milliard, FAIR et Épinard.",
+    photos: [{ src: "conference-epargne", alt: "Affiche de la conférence « Mobiliser l'épargne pour accélérer les transitions écologiques et sociales »", w: 1100, h: 778 }],
+    liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=vgXoS1k2Y1E" }],
+  },
+  {
+    annee: 2025,
+    date: "oct. – nov.",
+    titre: "Bootcamp #8",
+    large: true,
+    texte: "À l'Académie du Climat, avec notamment Gael Giraud (CNRS) et Ariel Le Bourdonnec (Reclaim Finance).",
+    photos: [{ src: "bootcamp-8", alt: "Affiche du bootcamp 8 avec les portraits de cinq intervenants", w: 900, h: 900 }],
+  },
+  {
+    annee: 2025,
+    date: "oct. – déc.",
+    titre: "Bootcamp #2 à Bruxelles",
+    texte: "9 sessions pour les jeunes qui visent la finance durable, avec notamment ShareAction, Telos Impact et DPAM.",
+    photos: [{ src: "bruxelles-2", alt: "Affiche du deuxième bootcamp de Bruxelles avec les portraits de quatre intervenants", w: 1100, h: 619 }],
+  },
+  {
+    annee: 2025,
+    date: "1er déc.",
+    titre: "Lettre ouverte sur les retraites",
+    texte: "re.boot cosigne l'appel de Reclaim Finance à l'Agirc-Arrco, l'ERAFP et au Fonds de réserve pour les retraites : cesser de soutenir les énergies fossiles.",
+    photos: [{ src: "lettre-retraites", alt: "Lettre ouverte « Retraites et climat », avec Reclaim Finance", w: 1100, h: 700 }],
+    liens: [{ label: "En savoir plus", href: "https://reclaimfinance.org/site/2025/07/08/retraites-et-climat-des-acteurs-cles-investissent-dans-les-energies-fossiles/" }],
   },
 ];
 
