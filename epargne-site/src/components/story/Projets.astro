@@ -38,7 +38,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
                 {p.tampon && <span class="stamp">{p.tampon}</span>}
               </div>
               <div class="legend">
-                <p class="when"><b>{p.annee}</b> <span>– {p.date}</span></p>
+                <p class="when"><b>{p.annee}</b> <span>{p.date}</span></p>
                 <h2>{p.titre}</h2>
                 {p.texte && <p class="what">{p.texte}</p>}
                 {p.liens && (
@@ -179,7 +179,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
 </script>
 
 <style>
-  .proj { --ph: clamp(120px, 32vh, 330px); --drop: 3vh; --screen: 100vh; --bar: 0px; --pad: clamp(10px, 1.8vh, 18px); position: relative; background: var(--color-teal-700); color: #fff; }
+  .proj { --ph: clamp(120px, 32vh, 330px); --drop: 3vh; --screen: 100vh; --bar: 0px; --pad: clamp(10px, 1.8vh, 18px); position: relative; background: var(--color-teal-300); color: var(--color-teal-900); }
   @supports (height: 100lvh) {
     /* --bar : barre d'adresse mobile, comme pour les diapositives. */
     .proj { --ph: clamp(120px, 32svh, 330px); --drop: 3svh; --screen: 100lvh; --bar: calc(100lvh - 100svh); }
@@ -192,9 +192,9 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
   .js .track { will-change: transform; }
 
   .intro { display: grid; gap: 18px; width: min(78vw, 440px); }
-  .intro .eyebrow { color: var(--color-teal-300); }
+  .intro .eyebrow { color: var(--color-teal-900); }
   .intro h1 { font-size: var(--text-display); line-height: 0.98; letter-spacing: -0.035em; }
-  .intro .lead { color: var(--color-teal-100); }
+  .intro .lead { color: var(--color-teal-900); }
   .intro .cue { margin-top: 10px; font-weight: 700; }
 
   .cards { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
@@ -202,7 +202,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
   .haut .polaroid { --dy: calc(-1 * var(--drop)); }
   .bas .polaroid { --dy: var(--drop); }
 
-  .arrow-draw { flex: none; width: clamp(76px, 9vw, 130px); margin-inline: clamp(8px, 1.4vw, 22px); overflow: visible; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow-draw { flex: none; width: clamp(76px, 9vw, 130px); margin-inline: clamp(8px, 1.4vw, 22px); overflow: visible; fill: none; stroke: var(--color-teal-700); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 
   .polaroid { flex: none; padding: var(--pad); background: #f7f6f1; color: var(--color-ink); border-radius: 12px; box-shadow: 0 1px 2px #0b1f2133, 0 22px 44px -18px #04252ab3; transform: translateY(var(--dy)) rotate(var(--r)); }
   .photo { position: relative; --w: min(var(--ph) * var(--ratio, 1), var(--ph) * 1.55, 78vw - 2 * var(--pad)); width: max(var(--w), min(var(--ph) * 1.02, 270px)); box-shadow: 0 0 0 1px #0b1f2114, 0 0 0 5px #fff; }
@@ -215,7 +215,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
 
   /* La légende prend la largeur de la photo. */
   .legend { width: 0; min-width: 100%; padding: clamp(10px, 2vh, 20px) 2px 4px; }
-  .when { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; line-height: 1; }
+  .when { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; line-height: 1; }
   .when b { font-weight: 900; font-size: clamp(1.5rem, 4vh, 2.3rem); letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
   .when span { font-family: "Reenie Beanie", "Segoe Print", cursive; font-size: clamp(1.6rem, 4.2vh, 2.3rem); line-height: 0.8; word-spacing: -0.18em; color: var(--color-red-600); }
   .legend h2 { margin-top: clamp(5px, 1.1vh, 10px); font-size: 1.0625rem; line-height: 1.2; color: var(--color-teal-700); text-wrap: balance; }
@@ -226,12 +226,12 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
   /* Années */
   .years { position: absolute; left: 50%; bottom: calc(var(--bar) + 14px); transform: translateX(-50%); width: min(640px, 100% - 2 * var(--gutter)); }
   .proj:not(.js) .years { position: sticky; left: var(--gutter); bottom: auto; margin-top: -58px; transform: none; }
-  .rail { display: block; height: 3px; border-radius: 2px; background: #ffffff38; overflow: hidden; }
-  .rail i { display: block; height: 100%; background: var(--color-red-500); transform: scaleX(0); transform-origin: left; }
+  .rail { display: block; height: 3px; border-radius: 2px; background: #063f4538; overflow: hidden; }
+  .rail i { display: block; height: 100%; background: var(--color-red-600); transform: scaleX(0); transform-origin: left; }
   .years ul { display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0; }
-  .years a { display: block; padding: 8px 8px 6px; font-size: 0.875rem; font-weight: 700; line-height: 1.4; font-variant-numeric: lining-nums; color: var(--color-teal-100); text-decoration: none; }
+  .years a { display: block; padding: 8px 8px 6px; font-size: 0.875rem; font-weight: 700; line-height: 1.4; font-variant-numeric: lining-nums; color: var(--color-teal-900); text-decoration: none; }
   .years a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .years a[aria-current] { color: #fff; font-weight: 900; }
+  .years a[aria-current] { color: var(--color-ink); font-weight: 900; }
 
   /* Les cartes se posent et les flèches se tracent en entrant dans l'écran. */
   .js .polaroid { transition: transform 0.7s var(--ease-out), opacity 0.35s; }
