@@ -162,18 +162,18 @@ const tous: Projet[] = [
   },
   {
     annee: 2023,
-    date: "novembre",
-    titre: "L'impact investing à SKEMA",
-    texte: "Une présentation sur le VC et le PE à impact pour les étudiants du MSc Sustainable Finance & Fintech.",
-    photos: [{ src: "skema", alt: "Diapositive de la présentation sur la genèse de l'impact investing", w: 960, h: 540 }],
-  },
-  {
-    annee: 2023,
-    date: "30 nov.",
+    date: "30 oct.",
     titre: "Lettre ouverte sur le label ISR",
     texte: "re.boot cosigne un appel à la Première ministre : exclure du label les entreprises qui développent de nouveaux projets fossiles.",
     photos: [{ src: "lettre-label-isr", alt: "Lettre ouverte « Pour un label ISR ambitieux », avec Reclaim Finance", w: 1100, h: 700 }],
     liens: [{ label: "Lire la lettre", href: "https://reclaimfinance.org/site/2023/10/31/lettre-ouverte-a-elisabeth-borne-pour-un-label-isr-qui-ninstitutionnalise-pas-le-greenwashing/" }],
+  },
+  {
+    annee: 2023,
+    date: "novembre",
+    titre: "L'impact investing à SKEMA",
+    texte: "Une présentation sur le VC et le PE à impact pour les étudiants du MSc Sustainable Finance & Fintech.",
+    photos: [{ src: "skema", alt: "Diapositive de la présentation sur la genèse de l'impact investing", w: 960, h: 540 }],
   },
   {
     annee: 2023,
