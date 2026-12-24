@@ -119,7 +119,7 @@ const tous: Projet[] = [
     date: "9 fév.",
     titre: "Conférence de Laurent Babikian",
     texte: "« De la finance durable au capitalisme responsable », par le directeur monde des marchés de capitaux du CDP.",
-    photos: [{ src: "conference-babikian", alt: "Miniature de la conférence de Laurent Babikian à l'Académie du Climat", w: 480, h: 270 }],
+    photos: [{ src: "conference-babikian", alt: "Miniature de la conférence de Laurent Babikian à l'Académie du Climat", w: 1100, h: 619 }],
     liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=v1WDvem3Tvk" }],
   },
   {
