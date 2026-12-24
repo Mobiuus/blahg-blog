@@ -169,13 +169,20 @@ const tous: Projet[] = [
   },
   {
     annee: 2023,
+    date: "30 nov.",
+    titre: "Lettre ouverte sur le label ISR",
+    texte: "re.boot cosigne un appel à la Première ministre : exclure du label les entreprises qui développent de nouveaux projets fossiles.",
+    photos: [{ src: "lettre-label-isr", alt: "Lettre ouverte « Pour un label ISR ambitieux », avec Reclaim Finance", w: 1100, h: 700 }],
+    liens: [{ label: "Lire la lettre", href: "https://reclaimfinance.org/site/2023/10/31/lettre-ouverte-a-elisabeth-borne-pour-un-label-isr-qui-ninstitutionnalise-pas-le-greenwashing/" }],
+  },
+  {
+    annee: 2023,
     date: "décembre",
     titre: "CEC du monde financier",
     texte: "Perrine Lichou intervient à la Convention des Entreprises pour le Climat dédiée au monde financier.",
     photos: [{ src: "cec", alt: "Deux intervenantes au micro lors de la CEC du monde financier. Photo : Thierry Mesnard", w: 1000, h: 667 }],
   },
 
-  // ── Repris du PowerPoint « Histoire de l'asso » (juin 2025) ──
   {
     annee: 2024,
     date: "28 mars",
@@ -183,6 +190,14 @@ const tous: Projet[] = [
     texte: "Une conférence avec Judith-Laure Mamou-Mani (Mirova) et Laurent Babut (Ring Capital).",
     photos: [{ src: "conference-fonds-impact", alt: "Affiche de la conférence « Lancer un fonds d'investissement à impact : genèse et challenges »", w: 1100, h: 619 }],
     liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=064gpeti0fQ" }],
+  },
+  {
+    annee: 2024,
+    date: "22 avril",
+    titre: "Tribune dans Le Monde",
+    texte: "re.boot cosigne un appel au désinvestissement fossile des banques françaises.",
+    photos: [{ src: "tribune-banques", alt: "Tribune « Banques : sortir des énergies fossiles », dans Le Monde", w: 1100, h: 700 }],
+    liens: [{ label: "Lire la tribune", href: "https://www.lemonde.fr/idees/article/2024/04/22/energie-plus-les-banques-financent-les-energies-fossiles-moins-elles-aident-le-systeme-economique-a-sortir-de-sa-dependance_6229230_3232.html" }],
   },
   {
     annee: 2024,
@@ -197,7 +212,14 @@ const tous: Projet[] = [
     titre: "re.boot sur B Smart",
     texte: "Quelles sont les attentes des étudiants et jeunes diplômés en finance concernant la RSE ?",
     photos: [{ src: "bsmart", alt: "Plateau de B Smart, avec le bandeau « Les attentes des jeunes diplômés en finance »", w: 1100, h: 618 }],
-    liens: [{ label: "Voir l'émission", href: "https://www.youtube.com/watch?v=uiF_DENJPUw" }],
+  },
+  {
+    annee: 2024,
+    date: "août",
+    titre: "Universités d'Été de l'Économie de Demain",
+    texte: "Un atelier animé avec l'Observatoire de la Finance Durable : quelles priorités pour le nouveau gouvernement ?",
+    photos: [{ src: "ueed", alt: "Atelier « Repenser la finance », avec le Mouvement Impact France", w: 1100, h: 700 }],
+    liens: [{ label: "Voir le post", href: "https://www.linkedin.com/posts/rebootfr_ued24-ued-ued-activity-7244258015984386051-FaH8/" }],
   },
   {
     annee: 2025,
@@ -222,11 +244,27 @@ const tous: Projet[] = [
   },
   {
     annee: 2025,
+    date: "13 juin",
+    titre: "Tribune pour la transition juste",
+    texte: "Avec l'Opération Milliard, re.boot demande une garantie publique des investissements, lors de la Conférence de financement de l'ESS.",
+    photos: [{ src: "tribune-transition-juste", alt: "Tribune collective « Garantir la transition juste », avec l'Opération Milliard", w: 1100, h: 700 }],
+    liens: [{ label: "Lire le communiqué", href: "https://operation-milliard.org/garantir-la-transition-juste-communique-presse-130625/" }],
+  },
+  {
+    annee: 2025,
     date: "25 juin",
     titre: "Mobiliser l'épargne pour la transition",
     texte: "Une conférence pour accélérer les transitions écologiques et sociales, avec l'Opération Milliard, FAIR et Épinard.",
     photos: [{ src: "conference-epargne", alt: "Affiche de la conférence « Mobiliser l'épargne pour accélérer les transitions écologiques et sociales »", w: 1100, h: 778 }],
     liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=vgXoS1k2Y1E" }],
+  },
+  {
+    annee: 2025,
+    date: "1er déc.",
+    titre: "Lettre ouverte sur les retraites",
+    texte: "re.boot cosigne l'appel de Reclaim Finance à l'Agirc-Arrco, l'ERAFP et au Fonds de réserve pour les retraites : cesser de soutenir les énergies fossiles.",
+    photos: [{ src: "lettre-retraites", alt: "Lettre ouverte « Retraites et climat », avec Reclaim Finance", w: 1100, h: 700 }],
+    liens: [{ label: "En savoir plus", href: "https://reclaimfinance.org/site/2025/07/08/retraites-et-climat-des-acteurs-cles-investissent-dans-les-energies-fossiles/" }],
   },
 ];
 
