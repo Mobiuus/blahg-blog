@@ -1,0 +1,13 @@
+---
+import Layout from "../components/Layout.astro";
+import Projets from "../components/story/Projets.astro";
+---
+
+<Layout
+  title="Nos projets · re.boot"
+  description="Bootcamps, conférences, plaidoyer : l'histoire de re.boot depuis 2021, projet après projet."
+>
+  {/* Écriture manuscrite des dates. */}
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" />
+  <Projets />
+</Layout>

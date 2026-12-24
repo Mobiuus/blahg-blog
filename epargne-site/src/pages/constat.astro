@@ -4,7 +4,6 @@ import Slide from "../components/story/Slide.astro";
 import Alliances from "../components/story/Alliances.astro";
 import BankChart from "../components/story/BankChart.astro";
 import GapChart from "../components/story/GapChart.astro";
-import Projets from "../components/story/Projets.astro";
 import Team from "../components/story/Team.astro";
 import WorldChart from "../components/story/WorldChart.astro";
 
@@ -69,8 +68,6 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   title="Notre mission · re.boot"
   description="Pourquoi et comment re.boot agit sur la finance : le constat, notre vision et nos activités."
 >
-  {/* Écriture manuscrite des dates, dans « Nos projets ». */}
-  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" />
   <div class="story">
     <div class="stage">
     <Slide><h1 class="statement">En finançant des projets <em>climaticides et néfastes</em> pour les sociétés, le système financier met en danger notre avenir collectif</h1><p class="cue">Faites défiler <span aria-hidden="true">↓</span></p></Slide>
@@ -179,7 +176,6 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
     ))}
     </div>
   </div>
-  <Projets />
   <Team />
 </Layout>
 
@@ -247,7 +243,6 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .story .big.teal { color: var(--color-teal-700); }
   .story .src { font-size: 0.8125rem; font-weight: 400; color: var(--color-ink-soft); }
   .chart-title { font-weight: 700; font-size: 0.9rem; line-height: 1.35; color: var(--dark); margin-bottom: 16px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .bank-rows { display: grid; gap: clamp(8px, 1.4vh, 14px); }
   .bank { display: grid; grid-template-columns: 9.5rem 1fr 3rem; align-items: center; gap: 14px; }

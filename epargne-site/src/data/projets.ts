@@ -1,4 +1,4 @@
-// Historique de re.boot, affiché sous forme de polaroïds (section « Nos projets »).
+// Historique de re.boot, affiché sous forme de polaroïds (page /projets).
 // Pour retirer une carte de la page sans la perdre : ajouter `masque: true`.
 
 export interface Photo {

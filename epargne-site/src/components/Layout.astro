@@ -14,6 +14,7 @@ const nav = [
   { href: "/livrets-reglementes", label: "Livret A & LDDS" },
   { href: "/epargne-salariale", label: "Épargne salariale" },
   { href: "/constat", label: "Notre mission" },
+  { href: "/projets", label: "Nos projets" },
 ];
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
@@ -191,6 +192,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         border-radius: 999px;
         font-size: 0.9375rem;
         font-weight: 600;
+        white-space: nowrap;
         color: var(--color-ink);
         text-decoration: none;
         transition: background-color var(--duration-fast);
@@ -278,7 +280,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         color: var(--color-teal-700);
         background: #06626b14;
       }
-      @media (max-width: 900px) {
+      @media (max-width: 1060px) {
         nav[aria-label="Navigation principale"] {
           display: none;
         }

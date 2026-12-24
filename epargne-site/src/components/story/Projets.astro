@@ -22,7 +22,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
     <div class="track">
       <header class="intro">
         <p class="eyebrow">Depuis 2021</p>
-        <h2 id="projets-titre">Nos projets</h2>
+        <h1 id="projets-titre">Nos projets</h1>
         <p class="lead">Bootcamps, conférences, plaidoyer&nbsp;: l'histoire de re.boot, projet après projet.</p>
         <p class="cue">Faites défiler <span aria-hidden="true">→</span></p>
       </header>
@@ -38,7 +38,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
               </div>
               <div class="legend">
                 <p class="when"><b>{p.annee}</b> <span>– {p.date}</span></p>
-                <h3>{p.titre}</h3>
+                <h2>{p.titre}</h2>
                 <p class="what">{p.texte}</p>
                 {p.liens && (
                   <p class="links">
@@ -192,7 +192,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
 
   .intro { display: grid; gap: 18px; width: min(78vw, 440px); }
   .intro .eyebrow { color: var(--color-teal-300); }
-  .intro h2 { font-size: var(--text-display); line-height: 0.98; letter-spacing: -0.035em; }
+  .intro h1 { font-size: var(--text-display); line-height: 0.98; letter-spacing: -0.035em; }
   .intro .lead { color: var(--color-teal-100); }
   .intro .cue { margin-top: 10px; font-weight: 700; }
 
@@ -214,7 +214,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
   .when { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; line-height: 1; }
   .when b { font-weight: 900; font-size: clamp(1.5rem, 4vh, 2.3rem); letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
   .when span { font-family: "Reenie Beanie", "Segoe Print", cursive; font-size: clamp(1.6rem, 4.2vh, 2.3rem); line-height: 0.8; word-spacing: -0.18em; color: var(--color-red-600); }
-  .legend h3 { margin-top: clamp(5px, 1.1vh, 10px); font-size: 1.0625rem; line-height: 1.2; color: var(--color-teal-700); text-wrap: balance; }
+  .legend h2 { margin-top: clamp(5px, 1.1vh, 10px); font-size: 1.0625rem; line-height: 1.2; color: var(--color-teal-700); text-wrap: balance; }
   .what { margin-top: 5px; font-size: 0.875rem; line-height: 1.42; font-weight: 500; color: var(--color-ink-soft); }
   .links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 7px; font-size: 0.875rem; font-weight: 700; }
   .links a { color: var(--color-red-600); text-underline-offset: 3px; }
@@ -243,7 +243,7 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
   }
   @media (min-width: 701px) and (min-height: 820px) {
     .proj { --ph: clamp(300px, 37vh, 420px); }
-    .legend h3 { font-size: 1.1875rem; }
+    .legend h2 { font-size: 1.1875rem; }
     .what, .links { font-size: 0.9375rem; }
   }
   @media (max-height: 720px) {
