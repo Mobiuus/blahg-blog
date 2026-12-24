@@ -35,11 +35,12 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
             <article class="polaroid">
               <div class:list={["photo", p.photos.length === 4 && "is-mosaic", p.photos.length === 2 && "is-pile", p.large && "is-large"]} style={p.photos.length === 1 ? `--ratio:${(p.photos[0].w / p.photos[0].h).toFixed(3)}` : undefined}>
                 {p.photos.map((f) => <img src={`/projets/${f.src}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" />)}
+                {p.tampon && <span class="stamp">{p.tampon}</span>}
               </div>
               <div class="legend">
                 <p class="when"><b>{p.annee}</b> <span>– {p.date}</span></p>
                 <h2>{p.titre}</h2>
-                <p class="what">{p.texte}</p>
+                {p.texte && <p class="what">{p.texte}</p>}
                 {p.liens && (
                   <p class="links">
                     {p.liens.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (nouvel onglet)</span></a>)}
@@ -204,11 +205,13 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
   .arrow-draw { flex: none; width: clamp(76px, 9vw, 130px); margin-inline: clamp(8px, 1.4vw, 22px); overflow: visible; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 
   .polaroid { flex: none; padding: var(--pad); background: #f7f6f1; color: var(--color-ink); border-radius: 12px; box-shadow: 0 1px 2px #0b1f2133, 0 22px 44px -18px #04252ab3; transform: translateY(var(--dy)) rotate(var(--r)); }
-  .photo { --w: min(var(--ph) * var(--ratio, 1), var(--ph) * 1.55, 78vw - 2 * var(--pad)); width: max(var(--w), min(var(--ph) * 1.02, 270px)); box-shadow: 0 0 0 1px #0b1f2114, 0 0 0 5px #fff; }
+  .photo { position: relative; --w: min(var(--ph) * var(--ratio, 1), var(--ph) * 1.55, 78vw - 2 * var(--pad)); width: max(var(--w), min(var(--ph) * 1.02, 270px)); box-shadow: 0 0 0 1px #0b1f2114, 0 0 0 5px #fff; }
   .photo.is-large { width: min(var(--ph) * 1.25, 78vw - 2 * var(--pad)); }
   .photo img { width: 100%; height: auto; }
   .photo.is-mosaic { --ratio: 1.06; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #fff; }
   .photo.is-pile { --ratio: 1.34; display: grid; gap: 8px; background: #fff; }
+
+  .stamp { position: absolute; top: -10px; right: -14px; padding: 0.4em 0.95em; border-radius: 8px; background: #baf6a5; color: var(--color-teal-700); font-size: clamp(0.9375rem, 2.4vh, 1.375rem); font-weight: 800; line-height: 1.2; transform: rotate(-9deg); box-shadow: 0 6px 14px -6px #04252a99; }
 
   /* La légende prend la largeur de la photo. */
   .legend { width: 0; min-width: 100%; padding: clamp(10px, 2vh, 20px) 2px 4px; }
@@ -257,6 +260,8 @@ const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
     .proj { --ph: 40vh; --drop: 0px; }
     .polaroid { display: flex; gap: 14px; align-items: center; transform: rotate(calc(var(--r) * 0.5)); }
     .photo { --w: min(var(--ph) * var(--ratio, 1), var(--ph) * 1.55); width: var(--w); flex: none; }
+    .photo.is-large { width: calc(var(--ph) * 1.25 * min(1, var(--ratio, 1))); }
+    .stamp { right: 4px; }
     .legend { width: 230px; min-width: 0; padding: 0; }
   }
 </style>

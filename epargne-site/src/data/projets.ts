@@ -14,12 +14,15 @@ export interface Projet {
   /** Mois ou jour, écrit à la main à côté de l'année. */
   date: string;
   titre: string;
-  texte: string;
+  /** Facultatif : certaines cartes se passent de description. */
+  texte?: string;
   /** Une photo, deux empilées ou quatre en mosaïque. */
   photos: Photo[];
   liens?: { label: string; href: string }[];
   /** Élargit la carte, pour les photos carrées. */
   large?: boolean;
+  /** Pastille posée sur la photo, par exemple « Succès ! ». */
+  tampon?: string;
   masque?: boolean;
 }
 
@@ -29,7 +32,7 @@ const tous: Projet[] = [
     date: "2nd semestre",
     titre: "Quatre étudiants lancent re.boot",
     large: true,
-    texte: "Héloïse Broncard, Clara Madelin, Etienne Coltat et Melchior Mesnard viennent de quatre écoles de commerce et ne se connaissaient pas.",
+    texte: "Héloïse Broncard, Clara Madelin, Etienne Coltat et Melchior Mesnard.",
     photos: [
       { src: "fondatrice-heloise", alt: "Héloïse Broncard", w: 198, h: 198 },
       { src: "fondatrice-clara", alt: "Clara Madelin", w: 360, h: 360 },
@@ -52,7 +55,6 @@ const tous: Projet[] = [
     texte: "Une heure pour comprendre les différences, avec Indigo et Road2Impact.",
     photos: [{ src: "webinar-indigo", alt: "Affiche du webinar avec Thanina, Jovan et Arthur, de Road2Impact", w: 1000, h: 563 }],
     liens: [
-      { label: "Indigo", href: "https://indigo.mariaschools.com/" },
       { label: "Road2Impact", href: "https://www.linkedin.com/company/road2impact/" },
     ],
   },
@@ -74,7 +76,6 @@ const tous: Projet[] = [
     annee: 2022,
     date: "oct. – nov.",
     titre: "Bootcamp #2",
-    texte: "Deuxième édition, avec des intervenants de Moonshot, Sweep, La Fresque du Climat ou encore Alter Equity.",
     photos: [{ src: "bootcamp-2", alt: "Portraits de six intervenants du bootcamp 2", w: 895, h: 445 }],
   },
   {
@@ -142,7 +143,6 @@ const tous: Projet[] = [
     date: "mars – mai",
     titre: "Bootcamp #3",
     large: true,
-    texte: "25 places à l'Académie du Climat, avec notamment Lucie Pinson (Reclaim Finance) et Philippe Zaouati (Mirova).",
     photos: [{ src: "bootcamp-3", alt: "Affiche du bootcamp 3 avec les portraits de sept intervenants", w: 900, h: 900 }],
   },
   {
@@ -150,7 +150,6 @@ const tous: Projet[] = [
     date: "oct. – nov.",
     titre: "Bootcamp #4",
     large: true,
-    texte: "Avec des intervenants de Carbone 4, Citizen Capital, AXA Climate ou encore 2° Investing Initiative.",
     photos: [{ src: "bootcamp-4", alt: "Affiche du bootcamp 4 avec les portraits de sept intervenants", w: 900, h: 900 }],
   },
   {
@@ -164,6 +163,7 @@ const tous: Projet[] = [
     annee: 2023,
     date: "30 oct.",
     titre: "Lettre ouverte sur le label ISR",
+    tampon: "Succès !",
     texte: "re.boot cosigne un appel à la Première ministre : exclure du label les entreprises qui développent de nouveaux projets fossiles.",
     photos: [{ src: "lettre-label-isr", alt: "Lettre ouverte « Pour un label ISR ambitieux », avec Reclaim Finance", w: 1100, h: 700 }],
     liens: [{ label: "Lire la lettre", href: "https://reclaimfinance.org/site/2023/10/31/lettre-ouverte-a-elisabeth-borne-pour-un-label-isr-qui-ninstitutionnalise-pas-le-greenwashing/" }],
@@ -187,7 +187,6 @@ const tous: Projet[] = [
     annee: 2024,
     date: "mars – avril",
     titre: "Bootcamp #5",
-    texte: "Impact investing, financement public, décroissance : avec des intervenants de Quadia, Bpifrance et AXA Climate.",
     photos: [{ src: "bootcamp-5", alt: "Affiche du bootcamp 5 avec les portraits de quatre intervenants", w: 750, h: 531 }],
   },
   {
@@ -202,7 +201,6 @@ const tous: Projet[] = [
     annee: 2024,
     date: "9 – 30 avril",
     titre: "Unlock #2",
-    texte: "Deuxième plongée dans l'univers de la finance durable : mythe ou réalité ?",
     photos: [{ src: "unlock-2", alt: "Affiche du programme Unlock : « Finance durable : mythe ou réalité ? »", w: 620, h: 390 }],
   },
   {
@@ -232,15 +230,22 @@ const tous: Projet[] = [
     date: "août",
     titre: "Universités d'Été de l'Économie de Demain",
     texte: "Un atelier animé avec l'Observatoire de la Finance Durable : quelles priorités pour le nouveau gouvernement ?",
-    photos: [{ src: "ueed", alt: "Atelier « Repenser la finance », avec le Mouvement Impact France", w: 1100, h: 700 }],
+    photos: [{ src: "ueed", alt: "Cinq personnes sur la scène de l'Université d'été de la finance de demain, le 28 août 2024", w: 1100, h: 734 }],
     liens: [{ label: "Voir le post", href: "https://www.linkedin.com/posts/rebootfr_ued24-ued-ued-activity-7244258015984386051-FaH8/" }],
+  },
+  {
+    annee: 2024,
+    date: "octobre",
+    titre: "Groupe de travail sur le Net-Zero Donut",
+    texte: "Avec le Sustainable Finance Observatory, re.boot analyse la conformité des membres de la Powering Past Coal Alliance à ses nouveaux principes pour la finance privée.",
+    photos: [{ src: "sfo-net-zero", alt: "Couverture du rapport « European banks' net zero commitments » du Sustainable Finance Observatory", w: 1100, h: 645 }],
+    liens: [{ label: "Voir le rapport", href: "https://sustainablefinanceobservatory.org/resource/report-on-european-banks-net-zero-commitments/" }],
   },
   {
     annee: 2024,
     date: "oct. – nov.",
     titre: "Bootcamp #6",
     large: true,
-    texte: "25 places à l'Académie du Climat, avec des intervenants du WWF, de Mirova, d'Ecofi ou encore d'Alter Kapitae.",
     photos: [{ src: "bootcamp-6", alt: "Affiche du bootcamp 6 avec les portraits de six intervenants", w: 900, h: 900 }],
   },
   {
@@ -254,14 +259,12 @@ const tous: Projet[] = [
     annee: 2025,
     date: "mars – avril",
     titre: "Bootcamp #7",
-    texte: "Les mercredis soirs à l'Académie du Climat, avec notamment France Nature Environnement, Alter Kapitae et EcoAct.",
     photos: [{ src: "bootcamp-7", alt: "Affiche du bootcamp 7 avec les portraits de sept intervenants", w: 1100, h: 619 }],
   },
   {
     annee: 2025,
     date: "mars – mai",
     titre: "Premier bootcamp à Bruxelles",
-    texte: "9 sessions pour les jeunes qui veulent travailler dans l'écosystème européen.",
     photos: [{ src: "bruxelles", alt: "Affiche du premier bootcamp de Bruxelles avec les portraits de huit intervenants", w: 1100, h: 619 }],
   },
   {
@@ -292,14 +295,12 @@ const tous: Projet[] = [
     date: "oct. – nov.",
     titre: "Bootcamp #8",
     large: true,
-    texte: "À l'Académie du Climat, avec notamment Gael Giraud (CNRS) et Ariel Le Bourdonnec (Reclaim Finance).",
     photos: [{ src: "bootcamp-8", alt: "Affiche du bootcamp 8 avec les portraits de cinq intervenants", w: 900, h: 900 }],
   },
   {
     annee: 2025,
     date: "oct. – déc.",
     titre: "Bootcamp #2 à Bruxelles",
-    texte: "9 sessions pour les jeunes qui visent la finance durable, avec notamment ShareAction, Telos Impact et DPAM.",
     photos: [{ src: "bruxelles-2", alt: "Affiche du deuxième bootcamp de Bruxelles avec les portraits de quatre intervenants", w: 1100, h: 619 }],
   },
   {
@@ -323,7 +324,7 @@ const tous: Projet[] = [
     annee: 2026,
     date: "mars – avril",
     titre: "Bootcamp #9",
-    texte: "À l'Académie du Climat, avec notamment l'Observatoire de la Finance Durable, CDC Biodiversité et La Ruche.",
+    large: true,
     photos: [{ src: "bootcamp-9", alt: "Affiche du bootcamp 9 avec les portraits de huit intervenants", w: 900, h: 1125 }],
   },
   {
@@ -355,7 +356,6 @@ const tous: Projet[] = [
     date: "oct. – nov.",
     titre: "Bootcamp #10",
     large: true,
-    texte: "À l'Académie du Climat, avec notamment l'ADEME, LCL et Finetic.",
     photos: [{ src: "bootcamp-10", alt: "Affiche du bootcamp 10 avec les portraits de cinq intervenants", w: 900, h: 900 }],
   },
   {
@@ -363,7 +363,6 @@ const tous: Projet[] = [
     date: "décembre",
     titre: "Les ateliers Épargne",
     large: true,
-    texte: "Une nouvelle édition pour se former à l'épargne durable, avec la Fresque de la Finance.",
     photos: [{ src: "ateliers-epargne-decembre", alt: "Cartes de la Fresque de la Finance", w: 666, h: 666 }],
   },
 ];
