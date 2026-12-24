@@ -34,7 +34,7 @@ const tous: Projet[] = [
       { src: "fondatrice-heloise", alt: "Héloïse Broncard", w: 198, h: 198 },
       { src: "fondatrice-clara", alt: "Clara Madelin", w: 360, h: 360 },
       { src: "fondateur-etienne", alt: "Etienne Coltat", w: 360, h: 360 },
-      { src: "fondateur-melchior", alt: "Melchior Mesnard", w: 360, h: 360 },
+      { src: "fondateur-melchior", alt: "Melchior Mesnard", w: 480, h: 480 },
     ],
   },
   {
