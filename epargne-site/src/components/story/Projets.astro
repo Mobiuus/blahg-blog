@@ -1,0 +1,261 @@
+---
+import { projets } from "../../data/projets";
+
+const annees = [...new Set(projets.map((p) => p.annee))];
+const premier = (annee: number) => projets.findIndex((p) => p.annee === annee);
+
+// Inclinaison des cartes (degrés) et tracé des flèches, une carte sur deux plus bas.
+const angles = [-4, 3, -2.5, 4, -3, 2.5];
+const descend = [
+  "M6 18 C36 44 74 62 122 70 M92 50 L124 70 L88 84",
+  "M8 14 C20 52 62 80 120 72 M94 52 L122 72 L92 90",
+];
+const monte = [
+  "M6 84 C28 52 66 30 122 26 M90 10 L124 26 L98 50",
+  "M6 76 C52 88 84 62 116 24 M84 28 L118 22 L122 56",
+];
+const fleche = (i: number) => (i % 2 ? descend : monte)[Math.floor(i / 2) % 2];
+---
+
+<section class="proj" id="projets" aria-labelledby="projets-titre">
+  <div class="pin">
+    <div class="track">
+      <header class="intro">
+        <p class="eyebrow">Depuis 2021</p>
+        <h2 id="projets-titre">Nos projets</h2>
+        <p class="lead">Bootcamps, conférences, plaidoyer&nbsp;: l'histoire de re.boot, projet après projet.</p>
+        <p class="cue">Faites défiler <span aria-hidden="true">→</span></p>
+      </header>
+      <ol class="cards">
+        {projets.map((p, i) => (
+          <li class:list={["step", i % 2 ? "bas" : "haut"]} id={premier(p.annee) === i ? `projets-${p.annee}` : undefined} data-annee={p.annee} style={`--r:${angles[i % angles.length]}deg`}>
+            <svg class="arrow-draw" viewBox="0 0 130 100" aria-hidden="true">
+              {fleche(i).split(" M").map((d, j) => <path d={j ? `M${d}` : d} pathLength="1" />)}
+            </svg>
+            <article class="polaroid">
+              <div class:list={["photo", p.photos.length === 4 && "is-mosaic", p.photos.length === 2 && "is-pile"]} style={p.photos.length === 1 ? `--ratio:${(p.photos[0].w / p.photos[0].h).toFixed(3)}` : undefined}>
+                {p.photos.map((f) => <img src={`/projets/${f.src}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" />)}
+              </div>
+              <div class="legend">
+                <p class="when"><b>{p.annee}</b> <span>– {p.date}</span></p>
+                <h3>{p.titre}</h3>
+                <p class="what">{p.texte}</p>
+                {p.liens && (
+                  <p class="links">
+                    {p.liens.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (nouvel onglet)</span></a>)}
+                  </p>
+                )}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <nav class="years" aria-label="Aller à une année">
+      <span class="rail" aria-hidden="true"><i></i></span>
+      <ul>
+        {annees.map((a) => <li><a href={`#projets-${a}`} data-annee={a}>{a}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<script>
+  // Le défilement vertical fait avancer la frise vers la droite : la scène reste fixe
+  // et la section est aussi haute que la frise est longue.
+  // Sans JavaScript, ou si les animations sont réduites, la frise défile à l'horizontale.
+  const proj = document.querySelector<HTMLElement>(".proj")!;
+  const pin = proj.querySelector<HTMLElement>(".pin")!;
+  const track = proj.querySelector<HTMLElement>(".track")!;
+  const steps = [...proj.querySelectorAll<HTMLElement>(".step")];
+  const years = [...proj.querySelectorAll<HTMLAnchorElement>(".years a")];
+  const rail = proj.querySelector<HTMLElement>(".rail i")!;
+
+  // Les photos se chargent toutes à l'approche de la section, pas carte par carte.
+  new IntersectionObserver(
+    ([e], io) => {
+      if (!e.isIntersecting) return;
+      proj.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+      io.disconnect();
+    },
+    { rootMargin: "150% 0px" }
+  ).observe(proj);
+
+  const markYear = (x: number, progress: number) => {
+    const middle = x + pin.clientWidth * 0.5;
+    const passed = steps.filter((s) => s.offsetLeft < middle);
+    const year = (passed[passed.length - 1] ?? steps[0]).dataset.annee;
+    years.forEach((a) => (a.dataset.annee === year ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    rail.style.transform = `scaleX(${progress})`;
+  };
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const strip = () => markYear(pin.scrollLeft, pin.scrollLeft / Math.max(1, pin.scrollWidth - pin.clientWidth));
+    pin.addEventListener("scroll", strip, { passive: true });
+    strip();
+  } else {
+    proj.classList.add("js");
+    let travel = 0;
+    let x = 0;
+    let running = false;
+    let last = 0;
+
+    const top = () => proj.getBoundingClientRect().top + window.scrollY;
+    const target = () => Math.min(travel, Math.max(0, -proj.getBoundingClientRect().top));
+    const draw = () => {
+      track.style.transform = `translate3d(${-x}px, 0, 0)`;
+      const edge = x + pin.clientWidth * 0.9;
+      steps.forEach((s) => s.classList.toggle("is-in", s.offsetLeft < edge));
+      markYear(x, travel ? x / travel : 0);
+    };
+    // Léger amorti, pour lisser les crans de la molette.
+    const frame = (now: number) => {
+      const goal = target();
+      x += (goal - x) * (1 - Math.exp(-Math.min(64, now - last) / 70));
+      last = now;
+      running = Math.abs(goal - x) > 0.3;
+      if (!running) x = goal;
+      draw();
+      if (running) requestAnimationFrame(frame);
+    };
+    const run = () => {
+      if (running) return;
+      running = true;
+      last = performance.now() - 16;
+      requestAnimationFrame(frame);
+    };
+    const measure = () => {
+      travel = Math.max(0, track.scrollWidth - pin.clientWidth);
+      proj.style.height = `${pin.offsetHeight + travel}px`;
+      x = target();
+      draw();
+    };
+    window.addEventListener("scroll", run, { passive: true });
+    new ResizeObserver(measure).observe(track);
+    window.addEventListener("resize", measure);
+    measure();
+
+    const goTo = (step: HTMLElement, behavior: ScrollBehavior) => {
+      const margin = Math.max(0, (pin.clientWidth - step.offsetWidth) / 2);
+      window.scrollTo({ top: top() + Math.min(travel, Math.max(0, step.offsetLeft - margin)), behavior });
+    };
+    years.forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(steps.find((s) => s.dataset.annee === a.dataset.annee)!, "smooth");
+      })
+    );
+    // Au clavier, la frise suit le lien qui reçoit le focus.
+    track.addEventListener("focusin", (e) => {
+      const link = e.target as HTMLElement;
+      const step = link.closest<HTMLElement>(".step");
+      if (step && link.matches(":focus-visible")) goTo(step, "instant");
+    });
+
+    // Glisser à l'horizontale (trackpad, doigt) fait aussi avancer la frise.
+    pin.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        window.scrollBy({ top: e.deltaX, behavior: "instant" });
+      },
+      { passive: false }
+    );
+    // touch-action: pan-y → les gestes verticaux restent au navigateur (pointercancel),
+    // seuls les gestes horizontaux arrivent ici.
+    let finger: number | null = null;
+    pin.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" && e.isPrimary) finger = e.clientX;
+    });
+    pin.addEventListener("pointermove", (e) => {
+      if (finger === null || !e.isPrimary) return;
+      window.scrollBy({ top: finger - e.clientX, behavior: "instant" });
+      finger = e.clientX;
+    });
+    ["pointerup", "pointercancel"].forEach((t) => pin.addEventListener(t, () => (finger = null)));
+  }
+</script>
+
+<style>
+  .proj { --ph: clamp(120px, 32vh, 330px); --drop: 3vh; --screen: 100vh; --bar: 0px; --pad: clamp(10px, 1.8vh, 18px); position: relative; background: var(--color-teal-700); color: #fff; }
+  @supports (height: 100lvh) {
+    /* --bar : barre d'adresse mobile, comme pour les diapositives. */
+    .proj { --ph: clamp(120px, 32svh, 330px); --drop: 3svh; --screen: 100lvh; --bar: calc(100lvh - 100svh); }
+  }
+  .pin { position: relative; height: var(--screen); overflow: auto hidden; }
+  /* Grain de papier, seulement quand la scène est fixe. */
+  .js .pin::before { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: soft-light; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  .track { position: relative; display: flex; align-items: center; width: max-content; height: calc(100% - var(--bar)); padding: 84px clamp(40px, 12vw, 200px) 68px max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)); }
+  .js .pin { position: sticky; top: 0; overflow: hidden; overflow: clip; touch-action: pan-y; }
+  .js .track { will-change: transform; }
+
+  .intro { display: grid; gap: 18px; width: min(78vw, 440px); }
+  .intro .eyebrow { color: var(--color-teal-300); }
+  .intro h2 { font-size: var(--text-display); line-height: 0.98; letter-spacing: -0.035em; }
+  .intro .lead { color: var(--color-teal-100); }
+  .intro .cue { margin-top: 10px; font-weight: 700; }
+
+  .cards { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .step { display: flex; align-items: center; flex: none; }
+  .haut .polaroid { --dy: calc(-1 * var(--drop)); }
+  .bas .polaroid { --dy: var(--drop); }
+
+  .arrow-draw { flex: none; width: clamp(76px, 9vw, 130px); margin-inline: clamp(8px, 1.4vw, 22px); overflow: visible; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .polaroid { flex: none; padding: var(--pad); background: #f7f6f1; color: var(--color-ink); border-radius: 12px; box-shadow: 0 1px 2px #0b1f2133, 0 22px 44px -18px #04252ab3; transform: translateY(var(--dy)) rotate(var(--r)); }
+  .photo { --w: min(var(--ph) * var(--ratio, 1), var(--ph) * 1.55, 78vw - 2 * var(--pad)); width: max(var(--w), min(var(--ph) * 1.02, 270px)); box-shadow: 0 0 0 1px #0b1f2114, 0 0 0 5px #fff; }
+  .photo img { width: 100%; height: auto; }
+  .photo.is-mosaic { --ratio: 1.06; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #fff; }
+  .photo.is-pile { --ratio: 1.34; display: grid; gap: 8px; background: #fff; }
+
+  /* La légende prend la largeur de la photo. */
+  .legend { width: 0; min-width: 100%; padding: clamp(10px, 2vh, 20px) 2px 4px; }
+  .when { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; line-height: 1; }
+  .when b { font-weight: 900; font-size: clamp(1.5rem, 4vh, 2.3rem); letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
+  .when span { font-family: "Reenie Beanie", "Segoe Print", cursive; font-size: clamp(1.6rem, 4.2vh, 2.3rem); line-height: 0.8; word-spacing: -0.18em; color: var(--color-red-600); }
+  .legend h3 { margin-top: clamp(5px, 1.1vh, 10px); font-size: 1.0625rem; line-height: 1.2; color: var(--color-teal-700); text-wrap: balance; }
+  .what { margin-top: 5px; font-size: 0.875rem; line-height: 1.42; font-weight: 500; color: var(--color-ink-soft); }
+  .links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 7px; font-size: 0.875rem; font-weight: 700; }
+  .links a { color: var(--color-red-600); text-underline-offset: 3px; }
+
+  /* Années */
+  .years { position: absolute; left: 50%; bottom: calc(var(--bar) + 14px); transform: translateX(-50%); width: min(640px, 100% - 2 * var(--gutter)); }
+  .proj:not(.js) .years { position: sticky; left: var(--gutter); bottom: auto; margin-top: -58px; transform: none; }
+  .rail { display: block; height: 3px; border-radius: 2px; background: #ffffff38; overflow: hidden; }
+  .rail i { display: block; height: 100%; background: var(--color-red-500); transform: scaleX(0); transform-origin: left; }
+  .years ul { display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0; }
+  .years a { display: block; padding: 8px 8px 6px; font-size: 0.875rem; font-weight: 700; line-height: 1.4; font-variant-numeric: lining-nums; color: var(--color-teal-100); text-decoration: none; }
+  .years a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .years a[aria-current] { color: #fff; font-weight: 900; }
+
+  /* Les cartes se posent et les flèches se tracent en entrant dans l'écran. */
+  .js .polaroid { transition: transform 0.7s var(--ease-out), opacity 0.35s; }
+  .js .step:not(.is-in) .polaroid { opacity: 0; transform: translateY(calc(var(--dy) + 36px)) rotate(calc(var(--r) * -1.6)) scale(1.05); }
+  .js .arrow-draw path { stroke-dasharray: 1 1.2; transition: stroke-dashoffset 0.5s ease-out; }
+  .js .arrow-draw path + path { transition: stroke-dashoffset 0.3s 0.4s ease-out; }
+  .js .step:not(.is-in) .arrow-draw path { stroke-dashoffset: 1.1; }
+
+  @media (max-width: 700px) {
+    .proj { --drop: 1.5vh; }
+    .arrow-draw { width: 64px; margin-inline: 8px; stroke-width: 6; }
+    .what, .links { font-size: 0.8125rem; }
+  }
+  @media (min-width: 701px) and (min-height: 820px) {
+    .proj { --ph: clamp(300px, 37vh, 420px); }
+    .legend h3 { font-size: 1.1875rem; }
+    .what, .links { font-size: 0.9375rem; }
+  }
+  @media (max-height: 720px) {
+    .proj { --ph: clamp(120px, 28vh, 330px); --drop: 1vh; }
+    .what { font-size: 0.8125rem; line-height: 1.35; }
+    .track { padding-top: 78px; padding-bottom: 60px; }
+  }
+  @media (max-height: 500px) {
+    /* Téléphone à l'horizontale : légende à droite de la photo. */
+    .proj { --ph: 40vh; --drop: 0px; }
+    .polaroid { display: flex; gap: 14px; align-items: center; transform: rotate(calc(var(--r) * 0.5)); }
+    .photo { --w: min(var(--ph) * var(--ratio, 1), var(--ph) * 1.55); width: var(--w); flex: none; }
+    .legend { width: 230px; min-width: 0; padding: 0; }
+  }
+</style>
