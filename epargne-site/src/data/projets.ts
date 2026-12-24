@@ -315,7 +315,7 @@ const tous: Projet[] = [
     date: "janv. – avril",
     titre: "À nous de compter : la tournée",
     large: true,
-    texte: "Noah Tot, bénévole re.boot, organise des ateliers Épargne partout en France, avec l'Opération Milliard.",
+    texte: "Noah Tot, bénévole de re.boot et de l'Opération Milliard, organise des ateliers Épargne partout en France.",
     photos: [{ src: "tournee-milliard", alt: "Visuel de la tournée « À nous de compter ! » avec la carte de France des étapes", w: 900, h: 900 }],
     liens: [{ label: "Voir la tournée", href: "https://operation-milliard.org/la-tournee-a-nous-de-compter/" }],
   },
