@@ -185,6 +185,13 @@ const tous: Projet[] = [
 
   {
     annee: 2024,
+    date: "mars – avril",
+    titre: "Bootcamp #5",
+    texte: "Impact investing, financement public, décroissance : avec des intervenants de Quadia, Bpifrance et AXA Climate.",
+    photos: [{ src: "bootcamp-5", alt: "Affiche du bootcamp 5 avec les portraits de quatre intervenants", w: 750, h: 531 }],
+  },
+  {
+    annee: 2024,
     date: "28 mars",
     titre: "Lancer un fonds à impact",
     texte: "Une conférence avec Judith-Laure Mamou-Mani (Mirova) et Laurent Babut (Ring Capital).",
@@ -222,6 +229,14 @@ const tous: Projet[] = [
     liens: [{ label: "Voir le post", href: "https://www.linkedin.com/posts/rebootfr_ued24-ued-ued-activity-7244258015984386051-FaH8/" }],
   },
   {
+    annee: 2024,
+    date: "oct. – nov.",
+    titre: "Bootcamp #6",
+    large: true,
+    texte: "25 places à l'Académie du Climat, avec des intervenants du WWF, de Mirova, d'Ecofi ou encore d'Alter Kapitae.",
+    photos: [{ src: "bootcamp-6", alt: "Affiche du bootcamp 6 avec les portraits de six intervenants", w: 900, h: 900 }],
+  },
+  {
     annee: 2025,
     date: "19 fév.",
     titre: "Financer la transition agricole",
@@ -230,10 +245,17 @@ const tous: Projet[] = [
   },
   {
     annee: 2025,
+    date: "mars – avril",
+    titre: "Bootcamp #7",
+    texte: "Les mercredis soirs à l'Académie du Climat, avec notamment France Nature Environnement, Alter Kapitae et EcoAct.",
+    photos: [{ src: "bootcamp-7", alt: "Affiche du bootcamp 7 avec les portraits de sept intervenants", w: 1100, h: 619 }],
+  },
+  {
+    annee: 2025,
     date: "mars – mai",
     titre: "Premier bootcamp à Bruxelles",
     texte: "9 sessions pour les jeunes qui veulent travailler dans l'écosystème européen.",
-    photos: [{ src: "bruxelles", alt: "Photo de groupe de la première promotion du bootcamp de Bruxelles", w: 900, h: 732 }],
+    photos: [{ src: "bruxelles", alt: "Affiche du premier bootcamp de Bruxelles avec les portraits de huit intervenants", w: 1100, h: 619 }],
   },
   {
     annee: 2025,
@@ -257,6 +279,21 @@ const tous: Projet[] = [
     texte: "Une conférence pour accélérer les transitions écologiques et sociales, avec l'Opération Milliard, FAIR et Épinard.",
     photos: [{ src: "conference-epargne", alt: "Affiche de la conférence « Mobiliser l'épargne pour accélérer les transitions écologiques et sociales »", w: 1100, h: 778 }],
     liens: [{ label: "Voir la conférence", href: "https://www.youtube.com/watch?v=vgXoS1k2Y1E" }],
+  },
+  {
+    annee: 2025,
+    date: "oct. – nov.",
+    titre: "Bootcamp #8",
+    large: true,
+    texte: "À l'Académie du Climat, avec notamment Gael Giraud (CNRS) et Ariel Le Bourdonnec (Reclaim Finance).",
+    photos: [{ src: "bootcamp-8", alt: "Affiche du bootcamp 8 avec les portraits de cinq intervenants", w: 900, h: 900 }],
+  },
+  {
+    annee: 2025,
+    date: "oct. – déc.",
+    titre: "Bootcamp #2 à Bruxelles",
+    texte: "9 sessions pour les jeunes qui visent la finance durable, avec notamment ShareAction, Telos Impact et DPAM.",
+    photos: [{ src: "bruxelles-2", alt: "Affiche du deuxième bootcamp de Bruxelles avec les portraits de quatre intervenants", w: 1100, h: 619 }],
   },
   {
     annee: 2025,
